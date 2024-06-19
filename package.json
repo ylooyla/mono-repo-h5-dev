@@ -1,0 +1,23 @@
+{
+  "name": "mono-repo-wise",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "pnpm --dir ./packages/broker-h5 build",
+    "docs:build": "pnpm --dir ./packages/broker-h5 docs:build",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "xiejun",
+  "license": "ISC",
+  "devDependencies": {
+    "@algolia/client-search": ">= 4.9.1 < 6",
+    "@types/markdown-it": "*",
+    "@vuepress/client": "2.0.0-beta.60",
+    "eslint": "^8.28.0",
+    "eslint-config-wise-vue": "latest",
+    "typescript": "^4.6.4",
+    "vue": "^3.2.45"
+  }
+}

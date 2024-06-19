@@ -1,0 +1,49 @@
+{
+  "name": "broker-h5",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config .vite/index.ts",
+    "build": "tsc && vant-react-cli build",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "sideEffects": [
+    "./es/*"
+  ],
+  "module": "/es/index.js",
+  "dependencies": {
+    "better-scroll": "^2.5.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "files": [
+    "es",
+    "lib"
+  ],
+  "devDependencies": {
+    "@rollup/plugin-typescript": "^9.0.2",
+    "@types/node": "^18.11.9",
+    "@types/react": "^18.0.24",
+    "@types/react-dom": "^18.0.8",
+    "@typescript-eslint/eslint-plugin": "^5.43.0",
+    "@typescript-eslint/parser": "^5.43.0",
+    "@vitejs/plugin-react": "^2.2.0",
+    "commitlint": "^17.3.0",
+    "eslint": "^8.28.0",
+    "eslint-config-prettier": "^8.5.0",
+    "eslint-plugin-prettier": "^4.2.1",
+    "eslint-plugin-react": "^7.31.11",
+    "husky": "^8.0.2",
+    "prettier": "^2.7.1",
+    "sass": "^1.56.1",
+    "typescript": "^4.6.4",
+    "vant-react-cli": "^0.0.7",
+    "vite": "^3.2.3",
+    "vite-plugin-eslint": "^1.8.1",
+    "vitepress": "^1.0.0-alpha.45",
+    "vue": "^3.2.47"
+  }
+}

@@ -1,0 +1,27 @@
+stages:
+  - release
+  - docs-build
+release:
+  stage: release
+  only:
+    refs:
+      - /^master$/
+    variables:
+      - $CI_COMMIT_MESSAGE =~ /\-\-release/
+  script:
+    - sh ./.sh/deploy.sh
+  tags:
+    - web-dev
+
+docs-build:
+  stage: docs-build
+  only:
+    refs:
+      - /^master$/
+    variables:
+      - $CI_COMMIT_MESSAGE =~ /\-\-docs/
+  script:
+    - sh ./.sh/docs-build.sh
+  tags:
+    - web-dev
+  
