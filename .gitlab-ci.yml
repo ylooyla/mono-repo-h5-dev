@@ -1,0 +1,27 @@
+stages:
+  - release
+  - docs-build
+release:
+  stage: release
+  only:
+    refs:
+      - /^master$/
+    variables:
+      - $CI_COMMIT_MESSAGE =~ /\-\-release/
+  script:
+    - sh ./packages/broker-h5/.sh/deploy.sh
+  tags:
+    - webci_128
+
+docs-build:
+  stage: docs-build
+  only:
+    refs:
+      - /^master$/
+    variables:
+      - $CI_COMMIT_MESSAGE =~ /\-\-docs/
+  script:
+    - sh ./packages/broker-h5/.sh/docs-build.sh
+  tags:
+    - webci_128
+  
