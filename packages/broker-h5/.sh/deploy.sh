@@ -41,8 +41,8 @@ pwd
 git config --local user.email "front-end@usmarthk.com"
 git config --local user.name "dev server"
 
-echo docs build
-sh ./packages/broker-h5/.sh/docs-build.sh
+# echo docs build
+# sh ./packages/broker-h5/.sh/docs-build.sh
 
 echo build library
 pnpm build
