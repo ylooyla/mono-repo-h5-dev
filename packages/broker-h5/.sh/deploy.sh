@@ -64,9 +64,11 @@ echo "git add begin"
 echo "cd /home/gitlab-runner/builds/9c087466/0/MTE/web/broker-h5"
 cd /home/gitlab-runner/builds/9c087466/0/MTE/web/broker-h5
 git add -A .
+
 # 判断本地文件是否有更改
 if ! git diff-index --quiet HEAD; then
     echo "git commit begin"
     git commit -m "release new version"
 fi
+
 generateTag
