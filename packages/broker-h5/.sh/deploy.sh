@@ -43,6 +43,15 @@ git config --local user.name "dev server"
 
 # echo docs build
 # sh ./packages/broker-h5/.sh/docs-build.sh
+echo switch node version to 16
+n 16
+
+echo pwd
+pwd
+
+echo pnpm i
+pnpm -v
+pnpm install --no-frozen-lockfile
 
 echo build library
 pnpm build
