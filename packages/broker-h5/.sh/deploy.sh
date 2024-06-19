@@ -43,6 +43,7 @@ git config --local user.name "dev server"
 
 # echo docs build
 # sh ./packages/broker-h5/.sh/docs-build.sh
+
 echo switch node version to 16
 n 16
 
