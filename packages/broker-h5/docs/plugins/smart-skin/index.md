@@ -21,7 +21,7 @@ SG新增蓝色皮肤和黑色皮肤优化 Simple White ( 简约白）, Starry Ni
 ```scss
 // 在入口文件中初始化忽略
 @import "~broker-h5/es/plugins/smart-skin/theme/mte/styles/index.css";
-// 动态引入
+// 动态引入 main
 ```
 
 ```ts
