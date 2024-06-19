@@ -40,18 +40,18 @@ pwd
 git config --local user.email "web-public@usmarthk.com"
 git config --local user.name "web-public"
 
-# echo docs build
-# sh ./packages/broker-h5/.sh/docs-build.sh
+echo docs build
+sh ./packages/broker-h5/.sh/docs-build.sh
 
-echo switch node version to 16
-n 16
+# echo switch node version to 16
+# n 16
 
-echo pwd
-pwd
+# echo pwd
+# pwd
 
-echo pnpm i
-pnpm -v
-pnpm install --no-frozen-lockfile
+# echo pnpm i
+# pnpm -v
+# pnpm install --no-frozen-lockfile
 
 echo build library
 pnpm build
