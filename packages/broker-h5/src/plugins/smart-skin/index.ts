@@ -5,7 +5,7 @@
  * @LastEditTime: 2022-12-13 17:54:03
  * @FilePath: /smart-skin/index.ts
  */
-import './styles/index.scss'
+// import './styles/index.scss'
 
 export interface IOptions {
   skinTypeList: Array<string> // 多种颜色情况下所有的主题class
