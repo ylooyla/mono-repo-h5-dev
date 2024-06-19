@@ -151,6 +151,7 @@ export class SmartSkin {
     addStyle(css)
   }
 }
+
 export const loadStylesheet = async (theme: string) => {
   try {
     import(
