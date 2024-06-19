@@ -7,7 +7,8 @@ generateTag(){
     # 获取最高版本tag
     echo "generateTag begin"
     VERSION=$(git describe --abbrev=0 --tags)
-    if [[ -z "$VERSION" ]]; then
+    if [[ $VERSION == '' ]]
+    then
         VERSION='v1.0.0'
     fi
     echo "Current Version: $VERSION"
