@@ -38,26 +38,26 @@ generateTag(){
 echo pwd
 pwd
 
-# git config --local user.email "front-end@usmarthk.com"
-# git config --local user.name "dev server"
+git config --local user.email "front-end@usmarthk.com"
+git config --local user.name "dev server"
 
-# echo docs build
-# sh ./packages/broker-h5/.sh/docs-build.sh
+echo docs build
+sh ./packages/broker-h5/.sh/docs-build.sh
 
-# echo build library
-# pnpm build
+echo build library
+pnpm build
 
-# echo copy es to /home/gitlab/broker-h5
-# cp -r packages/broker-h5/es /home/gitlab/broker-h5
+echo copy es to /home/gitlab-runner/builds/9c087466/0/MTE/web/broker-h5
+cp -r packages/broker-h5/es /home/gitlab-runner/builds/9c087466/0/MTE/web/broker-h5
 
-# echo "git add begin"
+echo "git add begin"
 
-# echo "cd /home/gitlab/broker-h5"
-# cd /home/gitlab/broker-h5
-# git add -A .
-# # 判断本地文件是否有更改
-# if ! git diff-index --quiet HEAD; then
-#     echo "git commit begin"
-#     git commit -m "release new version"
-# fi
-# generateTag
+echo "cd /home/gitlab-runner/builds/9c087466/0/MTE/web/broker-h5"
+cd /home/gitlab-runner/builds/9c087466/0/MTE/web/broker-h5
+git add -A .
+# 判断本地文件是否有更改
+if ! git diff-index --quiet HEAD; then
+    echo "git commit begin"
+    git commit -m "release new version"
+fi
+generateTag
