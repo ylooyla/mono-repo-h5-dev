@@ -37,8 +37,8 @@ generateTag(){
 echo pwd
 pwd
 
-git config --local user.email "front-end@usmarthk.com"
-git config --local user.name "dev server"
+git config --local user.email "web-public@usmarthk.com"
+git config --local user.name "web-public"
 
 # echo docs build
 # sh ./packages/broker-h5/.sh/docs-build.sh
