@@ -1,11 +1,3 @@
-/*
- * @Author: jeff.xie jeff.xie@usmarthk.com
- * @Date: 2022-10-13 16:59:00
- * @LastEditors: xiejun jeff.xie@usmarthk.com
- * @LastEditTime: 2022-12-13 17:54:03
- * @FilePath: /smart-skin/index.ts
- */
-// import './styles/index.scss'
 
 export interface IOptions {
   skinTypeList: Array<string> // 多种颜色情况下所有的主题class

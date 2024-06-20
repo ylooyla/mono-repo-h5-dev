@@ -25,13 +25,16 @@ generateTag(){
     NEW_TAG="$MAJOR.$MINOR.$PATCH"
 
     echo "Updating $VERSION to $NEW_TAG"
-    # 本地打tag
+    # 检查标签是否存在并删除
+    if git rev-parse "$NEW_TAG" >/dev/null 2>&1; then
+        echo "Tag $NEW_TAG already exists. Deleting it..."
+        git tag -d $NEW_TAG
+        git push origin :refs/tags/$NEW_TAG
+    fi
+
+    # 创建新标签并推送
     git tag $NEW_TAG
-    git status
-    echo "Tagged with $NEW_TAG"
-    # 将tag推送到gitlab
-    git push origin master --tags
-    echo "Pushed tag $NEW_TAG"
+    git push origin $NEW_TAG
 }
 
 # 进行git操作

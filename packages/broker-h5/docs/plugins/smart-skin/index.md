@@ -6,7 +6,7 @@
 
 ## 设计规范
 
-SG新增蓝色皮肤和黑色皮肤优化 Simple White ( 简约白）, Starry Night（星空黑）, Soothing Blue（静谧蓝）
+SG新增蓝色皮肤和黑色皮肤优化 Simple White (简约白), Starry Night（星空黑）, Soothing Blue（静谧蓝）
 
 1. [主要页面蓝色皮肤参考](https://lanhuapp.com/web/#/item/project/detailDetach?tid=46e83b55-e652-4b7a-bbe2-452725e81e1b&pid=e3ca65fa-69ca-448f-b0eb-8078ed701c94&project_id=e3ca65fa-69ca-448f-b0eb-8078ed701c94&image_id=6a00ab42-199a-4a23-ba4a-bb1134725ee6&fromEditor=true&type=image)
 2. [主要页面黑色皮肤参考](https://lanhuapp.com/web/#/item/project/detailDetach?tid=46e83b55-e652-4b7a-bbe2-452725e81e1b&pid=e3ca65fa-69ca-448f-b0eb-8078ed701c94&project_id=e3ca65fa-69ca-448f-b0eb-8078ed701c94&image_id=e26b231b-55ba-4c31-b975-1d7a7984da6e&fromEditor=true&type=image)
