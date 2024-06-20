@@ -16,30 +16,25 @@ SG新增蓝色皮肤和黑色皮肤优化 Simple White ( 简约白）, Starry Ni
 
 ## 使用方法
 
-如果不是在入口文件中main.js、main.ts中初始化则需要引入css
+``` js
+// 导入换肤类与样式加载函数
+import { SmartSkin, loadStylesheet } from 'broker-h5/es/plugins'
+// ps:broker 为当前APP类型 主题类型 当前支持 ’mte' 'ta'
+import { BROKER } from '@/utils/html-utils'
 
-```scss
-// 在入口文件中初始化忽略
-@import "~broker-h5/es/plugins/smart-skin/theme/mte/styles/index.css";
-// 动态引入 main
-```
+// ta 需要3种
+const brokerSkinTypeListMap: any = {
+    mte: ['app__white_theme', 'app__black_theme'],
+    mercurry: ['app__white_theme', 'app__black_theme', 'app__blue_theme'],
+    ta: ['app__white_theme', 'app__black_theme', 'app__blue_theme'],
+}
 
-```ts
-import { SmartSkin } from 'broker-h5/es/smart-skin'
+const curSkinTypeList =
+    brokerSkinTypeListMap[BROKER] || brokerSkinTypeListMap['mte']
 
-
-// export interface IOptions {
-//     skinTypeList: Array<string> // 多种颜色情况下所有的主题class
-//     currentSkin: string // 传入默认皮肤主题
-//     followUpSystem?: boolean // 是否跟随系统
-//     darkSkinType?: string // 跟随系统深色模式
-//     lightSkinStype?: string // 跟随系统浅色模式
-//     debugger?: boolean // 是否开启调试
-// }
-
-// 创建实例
+// 创建换肤实例
 const smartSkin = new SmartSkin({
-    skinTypeList: ['app__white_theme', 'app__black_theme', 'app__blue_theme'],
+    skinTypeList: curSkinTypeList,
     currentSkin: `app__${getUaValue('skinType') || 'white'}_theme`,
     darkSkinType: `app__${getUaValue('skinType') || 'black'}_theme`,
     lightSkinStype: 'app__white_theme',
@@ -47,22 +42,23 @@ const smartSkin = new SmartSkin({
     debugger: DOMAIN.IS_LOCAL_DEV,
 })
 
-// 皮肤初始化
+// 初始化
 smartSkin.init()
 
-// 其他方法
+// 根据当前主题动态引入样式 ps:broker='mte'
+await loadStylesheet(BROKER)
 
-// 移除所有的主题class
+// 其他方法 移除所有的主题class
 removeAllSkinType()
-
 // 主题切换
 changeSkinType()
 ```
 
-## 全局变量定义
+```
+`skinTypeList` Array<string> 多种颜色情况下所有的主题class
+`currentSkin` string 当前皮肤类型，默认白色，从APP获取当前皮肤类型
+`darkSkinType?` string 跟随系统深色模式
+`lightSkinStype?` string 跟随系统浅色模式
+`followUpSystem?` string 是否跟随系统
+`debugger?` boolean 是否开启调试
 
-[view white.scss](https://git.yxzq.com/web/packages/broker-h5/blob/master/src/plugins/smart-skin/styles/white.scss)
-
-[view black.scss](https://git.yxzq.com/web/packages/broker-h5/blob/master/src/plugins/smart-skin/styles/black.scss)
-
-[view blue.scss](https://git.yxzq.com/web/packages/broker-h5/blob/master/src/plugins/smart-skin/styles/blue.scss)
