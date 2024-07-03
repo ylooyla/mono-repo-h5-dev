@@ -171,7 +171,7 @@ const jsBridge = {
     gotoNewWebview (url: string | number | boolean, titleBarVisible = true, title = '') {
         if (this.isYouxinApp) {
             this.gotoNativeModule(
-                `yxzq_goto://webview?url=${encodeURIComponent(
+                `usmart-goto://webview?url=${encodeURIComponent(
                     url
                 )}&titleBarVisible=${titleBarVisible}&title=${title}`
             )
