@@ -1,7 +1,9 @@
+@use '../../../common/colors' as c;
+
 .app__blue_theme {
   // --------皮肤规范内有的--------
   // 主体颜色相关 rgba(109, 168, 243, 1)
-  --theme-color-primary: #6DA8F3; // 主色，品牌色、链接
+  --theme-color-primary: c.$mercury-primary-color-dark; // 主色，品牌色、链接
   --theme-color-safe: #00be4a; // 绿涨色，安全色
   --theme-color-sale: #ff3853; // 红跌色，卖出色
   --theme-color-grey: #858999; // 平色

@@ -144,7 +144,7 @@ export class SmartSkin {
   }
 }
 // 动态加载样式
-export const loadStylesheet = async (theme: string) => {
+export const loadStylesheet = async (theme='mte') => {
   try {
     import(
       `broker-h5/es/plugins/smart-skin/theme/${theme}/styles/index.css`
@@ -152,5 +152,9 @@ export const loadStylesheet = async (theme: string) => {
     console.log(`Stylesheet for ${theme} loaded successfully.`)
   } catch (error) {
     console.error(`Error loading stylesheet for ${theme}:`, error)
+    const baseTheme = 'mte'
+    import(
+      `broker-h5/es/plugins/smart-skin/theme/${baseTheme}/styles/index.css`
+    )
   }
 }
