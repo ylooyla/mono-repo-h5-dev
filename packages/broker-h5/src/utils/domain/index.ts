@@ -45,8 +45,8 @@ const getDomain = (appType: AppType, environment: Environment): string => {
     },
   }
 
-  return domains[appType][environment];
+  return domains[environment];
 }
 
 const API_BASE_URL = getDomain(brokerType,ENV)
-export {  ENV, isPro, API_BASE_URL }
+export default {  ENV, isPro, API_BASE_URL }
