@@ -42,7 +42,7 @@ const usStockTradeCloseValue = getUaValue('usStockTradeClose')
 
 export const usStockTradeClose = usStockTradeCloseValue === '1'
 
-const appTypeRs = getUaValue('appType')
+const appType = getUaValue('appType')
 
 export const channelId = getUaValue('channelId') || ''
 
@@ -54,17 +54,12 @@ export const platform = getUaValue('platform')
 // 是否是盈立证券PC端打开
 export const isYingliPc = platform === 'yl-pc'
 
-// alert(langTypeRS)
-export const appType = {
-  // 大陆app 友信智投
-  Ch: appTypeRs === '1',
-  // 香港App uSsmart
-  Hk: appTypeRs === '2',
-  // 高端版app
-  Pro: +appTypeRs === APP_TYPE.PRO_APP,
-  // SG APP
-  Sg: +appTypeRs === APP_TYPE.SG_APP,
+export const BROKER_TYPE_MAP:any = {
+  1001:'mte',
+  1002:'mercury',
+  1003:'ta'
 }
+export const brokerType = BROKER_TYPE_MAP[appType] || 'mte'
 
 const langMap = new Map([
   ['1', 'zhCHS'],

@@ -1,65 +1,52 @@
+import { brokerType } from '../html-utils/index'
 const { protocol, host, origin } = window.location
-const isHk = !!['yxzq.com', 'usmart8.com', 'usmart.hk'].find((h) =>
-  host.includes(h)
-)
-const isSG = !isHk
-// 判断当前环境，默认是生产环境
-let ENV = 'PRO'
-if (host.includes('localhost') || host.includes('10.210')) {
-  ENV = 'LOCAL'
-}
-if (host.includes('-dev')) {
-  ENV = 'DEV'
-}
-if (host.includes('-sit')) {
-  ENV = 'SIT'
-}
-if (host.includes('-uat')) {
-  ENV = 'UAT'
-}
-const isPro = ENV === 'PRO'
-const envHost = `${isPro ? '' : '-' + ENV}.${isHk ? 'yxzq' : 'usmartsg'}`
-const ENV_CONFIG = new Map()
-ENV_CONFIG.set('LOCAL', {
-  JY: origin + '/jy',
-  HZ: origin + '/hz',
-  ZX: origin + '/zx',
-  WJ: origin + '/wj',
-  WECHAT_APPID: 'wx332a1e234a6b259e',
-  WEIBO_APPID: '2546066516',
-})
-ENV_CONFIG.set('DEV', {
-  JY: `${protocol}//jy${envHost}.com`,
-  HZ: `${protocol}//hz${envHost}.com`,
-  ZX: `${protocol}//zx${envHost}.com`,
-  WJ: `${protocol}//wj${envHost}.com`,
-  WECHAT_APPID: 'wx332a1e234a6b259e',
-  WEIBO_APPID: '2546066516',
-})
-ENV_CONFIG.set('SIT', {
-  JY: `${protocol}//jy${envHost}.com`,
-  HZ: `${protocol}//hz${envHost}.com`,
-  ZX: `${protocol}//zx${envHost}.com`,
-  WJ: `${protocol}//wj${envHost}.com`,
-  WECHAT_APPID: 'wx332a1e234a6b259e',
-  WEIBO_APPID: '2546066516',
-})
-ENV_CONFIG.set('UAT', {
-  JY: `${protocol}//jy${envHost}.com`,
-  HZ: `${protocol}//hz${envHost}.com`,
-  ZX: `${protocol}//zx${envHost}.com`,
-  WJ: `${protocol}//wj${envHost}.com`,
-  WECHAT_APPID: 'wxb07451728819ed30', // 优萍的公众号
-  WEIBO_APPID: '4242804640',
-})
-ENV_CONFIG.set('PRO', {
-  JY: `${protocol}//jy${envHost}.com`,
-  HZ: `${protocol}//hz${envHost}.com`,
-  ZX: `${protocol}//zx${envHost}.com`,
-  WJ: `${protocol}//wj${envHost}.com`,
-  WECHAT_APPID: 'wxdf134a693e1edfc2',
-  WEIBO_APPID: '1560173683',
-})
 
-const API_BASE_URL = ENV_CONFIG.get(ENV)
-export { isHk, isSG, ENV, isPro, API_BASE_URL }
+type AppType = 'ta' | 'mte'|'mercury'
+type Environment = 'LOCAL' | 'DEV' | 'SIT' | 'UAT' | 'PRO'
+
+// 判断当前环境，默认是生产环境
+let ENV:any = 'PRO'
+const ENV_MAP:any = {
+  LOCAL: '10.210',
+  DEV: '-dev',
+  SIT: '-sit',
+  UAT: '-uat',
+}
+Object.keys(ENV_MAP).forEach((key:string) => {
+  if(key === 'LOCAL') {
+    ENV = host.includes(ENV_MAP[key]) || host.includes('localhost') ? key : ENV
+  }else{
+    ENV = host.includes(ENV_MAP[key]) ? key : ENV
+  }
+})
+const isPro = ENV === 'PRO'
+
+const getDomain = (appType: AppType, environment: Environment): string => {
+  const domains: any= {
+    LOCAL: {
+      JY: origin + '/jy',
+      HZ: origin + '/hz',
+    },
+    DEV:{
+      JY: `${protocol}//${appType}-jy-${environment}.feisima.com`,
+      HZ: `${protocol}//hz-${environment}.finsmart.sg`,
+    },
+    SIT:{
+      JY: `${protocol}//${appType}-jy-${environment}.feisima.com`,
+      HZ: `${protocol}//hz-${environment}.finsmart.sg`,
+    },
+    UAT:{
+      JY: `${protocol}//${appType}-jy-${environment}.feisima.com`,
+      HZ: `${protocol}//hz-${environment}.finsmart.sg`,
+    },
+    PRO:{
+      JY: `${protocol}//${appType}-jy.feisima.com`,
+      HZ: `${protocol}//hz.finsmart.sg`,
+    },
+  }
+
+  return domains[appType][environment];
+}
+
+const API_BASE_URL = getDomain(brokerType,ENV)
+export {  ENV, isPro, API_BASE_URL }
