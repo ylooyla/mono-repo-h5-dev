@@ -1,6 +1,6 @@
 import { brokerType } from '../html-utils/index'
-const { protocol, host, origin } = window.location
-
+const { protocol, host, origin, hostname, port } = window.location
+const ORIGIN = `${protocol}//${hostname}${port && ':' + port}`
 type AppType = 'ta' | 'mte' | 'mercury'
 type Environment = 'LOCAL' | 'DEV' | 'SIT' | 'UAT' | 'PRO'
 
@@ -24,8 +24,8 @@ const isPro = ENV === 'PRO'
 const getDomain = (appType: AppType, environment: Environment): string => {
   const domains: any = {
     LOCAL: {
-      JY: origin + '/jy',
-      HZ: origin + '/hz',
+      JY: ORIGIN,
+      HZ: ORIGIN,
     },
     DEV: {
       JY: `${protocol}//${appType}-jy-${environment}.feisima.com`,
