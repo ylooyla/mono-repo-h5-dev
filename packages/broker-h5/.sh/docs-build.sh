@@ -6,7 +6,7 @@ pwd
 
 echo pnpm i
 pnpm -v
-pnpm install --no-frozen-lockfile
+# pnpm install --no-frozen-lockfile
 
 echo docs:build by vitepress
 pnpm docs:build
