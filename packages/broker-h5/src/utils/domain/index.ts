@@ -22,25 +22,27 @@ Object.keys(ENV_MAP).forEach((key: string) => {
 const isPro = ENV === 'PRO'
 
 const getDomain = (appType: AppType, environment: Environment): string => {
+  // mercury使用ta环境
+  const proxyType = isPro ? appType : appType === 'mercury' ? 'ta' : appType
   const domains: any = {
     LOCAL: {
       JY: ORIGIN,
       HZ: ORIGIN,
     },
     DEV: {
-      JY: `${protocol}//${appType}-jy-${environment}.feisima.com`,
+      JY: `${protocol}//${proxyType}-jy-${environment}.feisima.com`,
       HZ: `${protocol}//hz-${environment}.finsmart.sg`,
     },
     SIT: {
-      JY: `${protocol}//${appType}-jy-${environment}.feisima.com`,
+      JY: `${protocol}//${proxyType}-jy-${environment}.feisima.com`,
       HZ: `${protocol}//hz-${environment}.finsmart.sg`,
     },
     UAT: {
-      JY: `${protocol}//${appType}-jy-${environment}.feisima.com`,
+      JY: `${protocol}//${proxyType}-jy-${environment}.feisima.com`,
       HZ: `${protocol}//hz-${environment}.finsmart.sg`,
     },
     PRO: {
-      JY: `${protocol}//${appType}-jy.feisima.com`,
+      JY: `${protocol}//${proxyType}-jy.feisima.com`,
       HZ: `${protocol}//hz.finsmart.sg`,
     },
   }
