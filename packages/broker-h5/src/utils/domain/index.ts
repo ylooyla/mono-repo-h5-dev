@@ -20,6 +20,52 @@ Object.keys(ENV_MAP).forEach((key: string) => {
   }
 })
 const isPro = ENV === 'PRO'
+export const getBucket = (isPrivate = false, ENV: string, BROKER: string) => {
+  const mte_uat_bucket =
+    'web-static-mte-uat-1319870113.cos.accelerate.myqcloud.com'
+  const mte_uat_bucket_private =
+    'web-mte-uat-1319870113.cos.accelerate.myqcloud.com'
+  const BUCKET_MAP: any = {
+    LOCAL: null, // 使用UAT配置
+    UAT: {
+      PUBLIC: {
+        FINSMART:
+          'web-static-finsmart-uat-1319870113.cos.accelerate.myqcloud.com',
+        MTE: mte_uat_bucket,
+        TA: mte_uat_bucket,
+        MERCURY: mte_uat_bucket,
+      },
+      PRIVATE: {
+        FINSMART: 'web-finsmart-uat-1319870113.cos.accelerate.myqcloud.com',
+        MTE: mte_uat_bucket_private,
+        TA: mte_uat_bucket_private,
+        MERCURY: mte_uat_bucket_private,
+      },
+    },
+    PRO: {
+      PUBLIC: {
+        FINSMART:
+          'web-static-finsmart-prd-1319870113.cos.accelerate.myqcloud.com',
+        MTE: 'web-static-mte-prd-1319870113.cos.accelerate.myqcloud.com',
+        TA: 'web-static-ta-prd-1319870113.cos.accelerate.myqcloud.com', // 待确认
+        MERCURY:
+          'web-static-mercury-prd-1319870113.cos.accelerate.myqcloud.com', // 待确认
+      },
+      PRIVATE: {
+        FINSMART: 'web-finsmart-prd-1319870113.cos.accelerate.myqcloud.com',
+        MTE: 'web-mte-prd-1319870113.cos.accelerate.myqcloud.com', // 待申请
+        TA: 'web-ta-prd-1319870113.cos.accelerate.myqcloud.com', // 待确认
+        MERCURY: 'web-mercury-prd-1319870113.cos.accelerate.myqcloud.com', // 待确认
+      },
+    },
+  }
+  // 使用UAT配置
+  BUCKET_MAP.LOCAL = BUCKET_MAP.UAT
+  const env = ENV.toUpperCase()
+  const accessType = isPrivate ? 'PRIVATE' : 'PUBLIC'
+  const SYSTEM = BROKER.toUpperCase()
+  return BUCKET_MAP[env][accessType][SYSTEM] || BUCKET_MAP.PROD.PUBLIC.MTE
+}
 
 const getDomain = (appType: AppType, environment: Environment): string => {
   // mercury使用ta环境
@@ -28,6 +74,8 @@ const getDomain = (appType: AppType, environment: Environment): string => {
     LOCAL: {
       JY: ORIGIN,
       HZ: ORIGIN,
+      BUCKET: getBucket(false, ENV, brokerType),
+      BUCKET_PRIVATE: getBucket(true, ENV, brokerType),
     },
     DEV: {
       JY: `${protocol}//${proxyType}-jy-${environment}.feisima.com`,
@@ -40,10 +88,14 @@ const getDomain = (appType: AppType, environment: Environment): string => {
     UAT: {
       JY: `${protocol}//${proxyType}-jy-${environment}.feisima.com`,
       HZ: `${protocol}//hz-${environment}.finsmart.sg`,
+      BUCKET: getBucket(false, ENV, brokerType),
+      BUCKET_PRIVATE: getBucket(true, ENV, brokerType),
     },
     PRO: {
       JY: `${protocol}//${proxyType}-jy.feisima.com`,
       HZ: `${protocol}//hz.finsmart.sg`,
+      BUCKET: getBucket(false, ENV, brokerType),
+      BUCKET_PRIVATE: getBucket(true, ENV, brokerType),
     },
   }
 

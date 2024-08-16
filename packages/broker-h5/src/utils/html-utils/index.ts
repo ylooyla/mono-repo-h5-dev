@@ -6,18 +6,7 @@ export const isYouxinApp = /yxzq/i.test(navigator.userAgent)
 export const isYouxinAndroid = /yxzq-android/i.test(navigator.userAgent)
 export const isYouxinIos = /yxzq-ios/i.test(navigator.userAgent)
 export const isWeixin = /micromessenger/i.test(navigator.userAgent)
-export const isSg =
-  window.location.host.indexOf('usmartsg') > -1 ||
-  window.location.host.indexOf('usmartbrokers') > -1 ||
-  window.location.host.indexOf('global.usmartsecurities') > -1
 
-// app类型
-enum APP_TYPE {
-  MAINLAND_APP = 1,
-  HK_APP = 2,
-  PRO_APP = 5,
-  SG_APP = 12,
-}
 // 获取APP设置userAgent中的值
 export const getUaValue = (key: string) => {
   function getUrlParam(name: any) {
@@ -54,12 +43,22 @@ export const platform = getUaValue('platform')
 // 是否是盈立证券PC端打开
 export const isYingliPc = platform === 'yl-pc'
 
-export const BROKER_TYPE_MAP:any = {
-  1001:'mte',
-  1002:'mercury',
-  1003:'ta'
+export const BROKER_TYPE_MAP: any = {
+  1001: 'mte',
+  1002: 'mercury',
+  1003: 'ta',
 }
-export const brokerType = BROKER_TYPE_MAP[appType] || 'mte'
+// 获取券商类型 在app内获取ua里的 ua没有则获取路由里的 不在app内则获取hostname里是否有对应券商简称
+function getBrokerType() {
+  const hostname = window.location.hostname
+  const isLocal = !hostname.includes('feisima')
+  if (appType || isLocal) {
+    return BROKER_TYPE_MAP[appType] || 'mte'
+  }
+  const broker = hostname.split('.')[0]
+  return Object.values(BROKER_TYPE_MAP).includes(broker) ? broker : 'mte'
+}
+export const brokerType = getBrokerType()
 
 const langMap = new Map([
   ['1', 'zhCHS'],
@@ -75,11 +74,7 @@ export let lang = langMap.get(getUaValue('langType')) || 'zhCHS'
 if (langMap.get(getUaValue('langType'))) {
   lang = langMap.get(getUaValue('langType')) || 'en'
 } else {
-  if (isSg) {
-    lang = 'en'
-  } else {
-    lang = 'zhCHS'
-  }
+  lang = 'zhCHS'
 }
 
 // 设置标题
