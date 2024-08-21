@@ -1,5 +1,8 @@
 echo switch node version to 16
-n 16
+n 16.20.2
+
+echo nodeversion
+node -v
 
 echo pwd
 pwd
