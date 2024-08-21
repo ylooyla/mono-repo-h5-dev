@@ -159,7 +159,6 @@ const UPLOAD_PATH = '/news-upload/api/v1/file';
 const MAP_API: Record<string, Record<string, string>> = {
     LOCAL: {
         ADMIN: ORIGIN,
-        JY: ORIGIN,
         HZ: ORIGIN,
         OPEN: ORIGIN,
         UP: ORIGIN + UPLOAD_PATH,
@@ -194,8 +193,9 @@ if (SYSTEM.MERCURY && Environment.IS_PROD) {
     MAP_API.PROD.BUCKET = getBucket(false, 'UAT', appType); // 将 BUCKET 指向 UAT 的桶
     MAP_API.PROD.BUCKET_PRIVATE = getBucket(true, 'UAT', appType); // 将 BUCKET 指向 UAT 的桶
 }
-
+console.log('appType',appType)
 console.log('MAP_API:', MAP_API);
+console.log(' MAP_API[ENV]', MAP_API[ENV])
 
 const API_BASE_URL = MAP_API[ENV];
 
