@@ -83,7 +83,7 @@ sh ./packages/broker-h5/.sh/docs-build.sh
 
 # echo pnpm i
 # pnpm -v
-# pnpm install --no-frozen-lockfile
+# pnpm install --registry=https://registry.npmmirror.com/ --no-frozen-lockfile
 
 echo build library
 pnpm build
