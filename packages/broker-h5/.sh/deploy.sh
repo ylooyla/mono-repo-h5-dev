@@ -90,6 +90,7 @@ pnpm build
 
 echo copy es to /home/gitlab-runner/builds/9c087466/0/MTE/web/broker-h5
 cp -r packages/broker-h5/es /home/gitlab-runner/builds/9c087466/0/MTE/web/broker-h5
+cp -r packages/broker-h5/lib /home/gitlab-runner/builds/9c087466/0/MTE/web/broker-h5
 
 echo "git add begin"
 
