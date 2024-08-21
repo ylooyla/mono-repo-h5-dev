@@ -187,12 +187,12 @@ const MAP_API: Record<string, Record<string, string>> = {
 };
 
 // 验证期间，正式上线需要去掉，mercury 生产环境 HZ 使用 UAT 的配置
-if (SYSTEM.MERCURY && Environment.IS_PROD) {
-    console.log('change hz domain bucket')
-    MAP_API.PROD.HZ = `${PROTOCOL}//hz-uat.finsmart.sg`; // https页面下不能用http 浏览器安全策略限制
-    MAP_API.PROD.BUCKET = getBucket(false, 'UAT', appType); // 将 BUCKET 指向 UAT 的桶
-    MAP_API.PROD.BUCKET_PRIVATE = getBucket(true, 'UAT', appType); // 将 BUCKET 指向 UAT 的桶
-}
+// if (SYSTEM.MERCURY && Environment.IS_PROD) {
+//     console.log('change hz domain bucket')
+//     MAP_API.PROD.HZ = `${PROTOCOL}//hz-uat.finsmart.sg`; // https页面下不能用http 浏览器安全策略限制
+//     MAP_API.PROD.BUCKET = getBucket(false, 'UAT', appType); // 将 BUCKET 指向 UAT 的桶
+//     MAP_API.PROD.BUCKET_PRIVATE = getBucket(true, 'UAT', appType); // 将 BUCKET 指向 UAT 的桶
+// }
 console.log('appType',appType)
 console.log('MAP_API:', MAP_API);
 console.log(' MAP_API[ENV]', MAP_API[ENV])
@@ -210,6 +210,7 @@ export {
 }
 
 export default {
+    MAP_API,
     IS_FINSMART,
     ...Environment,
     API_BASE_URL,
