@@ -27,10 +27,10 @@ const Environment = {
     IS_PROD: envName === 'PROD'
 };
 
-export const ENV = envName;
+const ENV = envName;
 console.log('ENV==>', ENV);
 
-export const SYSTEM = {
+const SYSTEM = {
     //@ts-ignore
     FINSMART: HOSTNAME.includes('finsmart.') || process.env.VUE_APP_ENV === 'finsmart',
     MTE: HOSTNAME.includes('mtesecurities.') || HOSTNAME.includes('mte-'),
@@ -38,8 +38,8 @@ export const SYSTEM = {
     TA: HOSTNAME.includes('ta-')
 };
 
-export const IS_FINSMART = SYSTEM.FINSMART;
-export const IS_MTE = SYSTEM.MTE;
+ const IS_FINSMART = SYSTEM.FINSMART;
+ const IS_MTE = SYSTEM.MTE;
 
 const APP_TYPES = {
     MTE: 1001,
@@ -59,9 +59,9 @@ const getAppType = (): number => {
     }
 };
 
-export const appType = getAppType();
+const appType = getAppType();
 
-const getMHost = (): string | null => {
+const getMHost = (env: EnvironmentType): string | null => {
     const BROKER_M_HOST_MAP: Record<string, Record<number, string>> = {
         LOCAL: {
             [APP_TYPES.MTE]: 'mte-m-uat.feisima.com',
@@ -82,9 +82,9 @@ const getMHost = (): string | null => {
     BROKER_M_HOST_MAP.LOCAL = BROKER_M_HOST_MAP.UAT;
 
     if (IS_FINSMART) {
-        return Environment.IS_UAT ? 'm-uat.finsmart.sg' : 'm.finsmart.sg';
+        return env === 'UAT' ? 'm-uat.finsmart.sg' : 'm.finsmart.sg';
     }
-    return BROKER_M_HOST_MAP[ENV][appType] || null;
+    return BROKER_M_HOST_MAP[env][appType] || null;
 };
 
 const getBucket = (isPrivate = false, env: EnvironmentType = ENV, appType: number = getAppType()): string => {
@@ -134,7 +134,7 @@ const getBucket = (isPrivate = false, env: EnvironmentType = ENV, appType: numbe
 
     const accessType = isPrivate ? 'PRIVATE' : 'PUBLIC';
 
-    console.log('getBucket:', { env, accessType, appType });
+    // console.log('getBucket:', { env, accessType, appType });
     return BUCKET_MAP[env][accessType][appType] || BUCKET_MAP.PROD.PUBLIC[APP_TYPES.MTE]; // 默认返回 MTE 生产公共桶
 };
 
@@ -152,7 +152,7 @@ const getBucketEnv = (): string => {
     return 'prd';
 };
 
-export const BUCKET_ENV = getBucketEnv();
+const BUCKET_ENV = getBucketEnv();
 
 const UPLOAD_PATH = '/news-upload/api/v1/file';
 
@@ -163,7 +163,7 @@ const MAP_API: Record<string, Record<string, string>> = {
         HZ: ORIGIN,
         OPEN: ORIGIN,
         UP: ORIGIN + UPLOAD_PATH,
-        MH: `${PROTOCOL}//${getMHost()}`,
+        MH: `${PROTOCOL}//${getMHost('UAT')}`,
         BUCKET: getBucket(false, 'UAT', appType),
         BUCKET_PRIVATE: getBucket(true, 'UAT', appType)
     },
@@ -172,7 +172,7 @@ const MAP_API: Record<string, Record<string, string>> = {
         HZ: `${PROTOCOL}//hz-uat.finsmart.sg`,
         OPEN: `${PROTOCOL}//open-uat.finsmart.sg`,
         UP: 'http://wj-uat.yxzq.com' + UPLOAD_PATH,
-        MH: `${PROTOCOL}//${getMHost()}`,
+        MH: `${PROTOCOL}//${getMHost('UAT')}`,
         BUCKET: getBucket(false, 'UAT', appType),
         BUCKET_PRIVATE: getBucket(true, 'UAT', appType)
     },
@@ -181,7 +181,7 @@ const MAP_API: Record<string, Record<string, string>> = {
         HZ: `${PROTOCOL}//hz.finsmart.sg`,
         OPEN: `${PROTOCOL}//open.finsmart.sg`,
         UP: 'https://wj.yxzq.com' + UPLOAD_PATH, // 待废弃
-        MH: `${PROTOCOL}//${getMHost()}`,
+        MH: `${PROTOCOL}//${getMHost('PROD')}`,
         BUCKET: getBucket(false, 'PROD', appType),
         BUCKET_PRIVATE: getBucket(true, 'PROD', appType)
     }
@@ -189,14 +189,25 @@ const MAP_API: Record<string, Record<string, string>> = {
 
 // 验证期间，正式上线需要去掉，mercury 生产环境 HZ 使用 UAT 的配置
 if (SYSTEM.MERCURY && Environment.IS_PROD) {
+    console.log('change hz domain bucket')
     MAP_API.PROD.HZ = `${PROTOCOL}//hz-uat.finsmart.sg`; // https页面下不能用http 浏览器安全策略限制
     MAP_API.PROD.BUCKET = getBucket(false, 'UAT', appType); // 将 BUCKET 指向 UAT 的桶
     MAP_API.PROD.BUCKET_PRIVATE = getBucket(true, 'UAT', appType); // 将 BUCKET 指向 UAT 的桶
 }
 
-console.log('MAP_API:',MAP_API)
+console.log('MAP_API:', MAP_API);
 
-export const API_BASE_URL = MAP_API[ENV];
+const API_BASE_URL = MAP_API[ENV];
+
+export {
+  API_BASE_URL,
+  IS_FINSMART,
+  IS_MTE,
+  appType,
+  ENV,
+  BUCKET_ENV,
+  SYSTEM
+}
 
 export default {
     IS_FINSMART,
