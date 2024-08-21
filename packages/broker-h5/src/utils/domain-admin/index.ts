@@ -1,0 +1,207 @@
+const ORIGIN = window.location.origin;
+const PROTOCOL = window.location.protocol;
+const HOSTNAME = window.location.hostname;
+
+type EnvironmentType = 'LOCAL' | 'DEV' | 'SIT' | 'UAT' | 'PROD';
+let envName: EnvironmentType = 'PROD';
+
+if (
+    HOSTNAME.startsWith('localhost') ||
+    HOSTNAME.startsWith('127.0.0.1') ||
+    HOSTNAME.startsWith('10.210')
+) {
+    envName = 'LOCAL';
+} else if (HOSTNAME.includes('-dev')) {
+    envName = 'DEV';
+} else if (HOSTNAME.includes('-sit')) {
+    envName = 'SIT';
+} else if (HOSTNAME.includes('-uat')) {
+    envName = 'UAT';
+}
+
+const Environment = {
+    IS_LOCAL: envName === 'LOCAL',
+    IS_DEV: envName === 'DEV',
+    IS_SIT: envName === 'SIT',
+    IS_UAT: envName === 'UAT',
+    IS_PROD: envName === 'PROD'
+};
+
+export const ENV = envName;
+console.log('ENV==>', ENV);
+
+export const SYSTEM = {
+    //@ts-ignore
+    FINSMART: HOSTNAME.includes('finsmart.') || process.env.VUE_APP_ENV === 'finsmart',
+    MTE: HOSTNAME.includes('mtesecurities.') || HOSTNAME.includes('mte-'),
+    MERCURY: HOSTNAME.includes('mercury-'),
+    TA: HOSTNAME.includes('ta-')
+};
+
+export const IS_FINSMART = SYSTEM.FINSMART;
+export const IS_MTE = SYSTEM.MTE;
+
+const APP_TYPES = {
+    MTE: 1001,
+    MERCURY: 1002,
+    TA: 1003
+} as const;
+
+const getAppType = (): number => {
+    if (SYSTEM.MTE) {
+        return APP_TYPES.MTE;
+    } else if (SYSTEM.MERCURY) {
+        return APP_TYPES.MERCURY;
+    } else if (SYSTEM.TA) {
+        return APP_TYPES.TA;
+    } else {
+        return APP_TYPES.MERCURY; // default appType
+    }
+};
+
+export const appType = getAppType();
+
+const getMHost = (): string | null => {
+    const BROKER_M_HOST_MAP: Record<string, Record<number, string>> = {
+        LOCAL: {
+            [APP_TYPES.MTE]: 'mte-m-uat.feisima.com',
+            [APP_TYPES.MERCURY]: 'ta-m-uat.feisima.com', // uat环境与ta共用域名
+            [APP_TYPES.TA]: 'ta-m-uat.feisima.com'
+        },
+        UAT: {
+            [APP_TYPES.MTE]: 'mte-m-uat.feisima.com',
+            [APP_TYPES.MERCURY]: 'ta-m-uat.feisima.com',
+            [APP_TYPES.TA]: 'ta-m-uat.feisima.com'
+        },
+        PROD: {
+            [APP_TYPES.MTE]: 'mte-m.feisima.com',
+            [APP_TYPES.MERCURY]: 'mercury-m.feisima.com',
+            [APP_TYPES.TA]: 'ta-m.feisima.com'
+        }
+    };
+    BROKER_M_HOST_MAP.LOCAL = BROKER_M_HOST_MAP.UAT;
+
+    if (IS_FINSMART) {
+        return Environment.IS_UAT ? 'm-uat.finsmart.sg' : 'm.finsmart.sg';
+    }
+    return BROKER_M_HOST_MAP[ENV][appType] || null;
+};
+
+const getBucket = (isPrivate = false, env: EnvironmentType = ENV, appType: number = getAppType()): string => {
+    const mte_uat_bucket = 'web-static-mte-uat-1319870113.cos.accelerate.myqcloud.com';
+    const mte_uat_bucket_private = 'web-mte-uat-1319870113.cos.accelerate.myqcloud.com';
+
+    const BUCKET_MAP: Record<string, Record<string, Record<number, string>>> = {
+        LOCAL: {
+            PUBLIC: {
+                [APP_TYPES.MTE]: mte_uat_bucket,
+                [APP_TYPES.MERCURY]: mte_uat_bucket,
+                [APP_TYPES.TA]: mte_uat_bucket,
+            },
+            PRIVATE: {
+                [APP_TYPES.MTE]: mte_uat_bucket_private,
+                [APP_TYPES.MERCURY]: mte_uat_bucket_private,
+                [APP_TYPES.TA]: mte_uat_bucket_private,
+            }
+        },
+        UAT: {
+            PUBLIC: {
+                [APP_TYPES.MTE]: mte_uat_bucket,
+                [APP_TYPES.MERCURY]: mte_uat_bucket,
+                [APP_TYPES.TA]: mte_uat_bucket,
+            },
+            PRIVATE: {
+                [APP_TYPES.MTE]: mte_uat_bucket_private,
+                [APP_TYPES.MERCURY]: mte_uat_bucket_private,
+                [APP_TYPES.TA]: mte_uat_bucket_private,
+            }
+        },
+        PROD: {
+            PUBLIC: {
+                [APP_TYPES.MTE]: 'web-static-mte-prd-1319870113.cos.accelerate.myqcloud.com',
+                [APP_TYPES.MERCURY]: 'web-static-mercury-prd-1319870113.cos.accelerate.myqcloud.com',
+                [APP_TYPES.TA]: 'web-static-ta-prd-1319870113.cos.accelerate.myqcloud.com',
+            },
+            PRIVATE: {
+                [APP_TYPES.MTE]: 'web-mte-prd-1319870113.cos.accelerate.myqcloud.com',
+                [APP_TYPES.MERCURY]: 'web-mercury-prd-1319870113.cos.accelerate.myqcloud.com',
+                [APP_TYPES.TA]: 'web-ta-prd-1319870113.cos.accelerate.myqcloud.com',
+            }
+        }
+    };
+
+    BUCKET_MAP.LOCAL = BUCKET_MAP.UAT;
+
+    const accessType = isPrivate ? 'PRIVATE' : 'PUBLIC';
+
+    console.log('getBucket:', { env, accessType, appType });
+    return BUCKET_MAP[env][accessType][appType] || BUCKET_MAP.PROD.PUBLIC[APP_TYPES.MTE]; // 默认返回 MTE 生产公共桶
+};
+
+const getBucketEnv = (): string => {
+    const BUCKETENVMap: any = {
+        uat: Environment.IS_UAT || Environment.IS_LOCAL,
+        prd: Environment.IS_PROD
+    };
+
+    for (const key in BUCKETENVMap) {
+        if (BUCKETENVMap[key]) {
+            return key;
+        }
+    }
+    return 'prd';
+};
+
+export const BUCKET_ENV = getBucketEnv();
+
+const UPLOAD_PATH = '/news-upload/api/v1/file';
+
+const MAP_API: Record<string, Record<string, string>> = {
+    LOCAL: {
+        ADMIN: ORIGIN,
+        JY: ORIGIN,
+        HZ: ORIGIN,
+        OPEN: ORIGIN,
+        UP: ORIGIN + UPLOAD_PATH,
+        MH: `${PROTOCOL}//${getMHost()}`,
+        BUCKET: getBucket(false, 'UAT', appType),
+        BUCKET_PRIVATE: getBucket(true, 'UAT', appType)
+    },
+    UAT: {
+        ADMIN: ORIGIN,
+        HZ: `${PROTOCOL}//hz-uat.finsmart.sg`,
+        OPEN: `${PROTOCOL}//open-uat.finsmart.sg`,
+        UP: 'http://wj-uat.yxzq.com' + UPLOAD_PATH,
+        MH: `${PROTOCOL}//${getMHost()}`,
+        BUCKET: getBucket(false, 'UAT', appType),
+        BUCKET_PRIVATE: getBucket(true, 'UAT', appType)
+    },
+    PROD: {
+        ADMIN: ORIGIN,
+        HZ: `${PROTOCOL}//hz.finsmart.sg`,
+        OPEN: `${PROTOCOL}//open.finsmart.sg`,
+        UP: 'https://wj.yxzq.com' + UPLOAD_PATH, // 待废弃
+        MH: `${PROTOCOL}//${getMHost()}`,
+        BUCKET: getBucket(false, 'PROD', appType),
+        BUCKET_PRIVATE: getBucket(true, 'PROD', appType)
+    }
+};
+
+// 验证期间，正式上线需要去掉，mercury 生产环境 HZ 使用 UAT 的配置
+if (SYSTEM.MERCURY && Environment.IS_PROD) {
+    MAP_API.PROD.HZ = `${PROTOCOL}//hz-uat.finsmart.sg`; // https页面下不能用http 浏览器安全策略限制
+    MAP_API.PROD.BUCKET = getBucket(false, 'UAT', appType); // 将 BUCKET 指向 UAT 的桶
+    MAP_API.PROD.BUCKET_PRIVATE = getBucket(true, 'UAT', appType); // 将 BUCKET 指向 UAT 的桶
+}
+
+console.log('MAP_API:',MAP_API)
+
+export const API_BASE_URL = MAP_API[ENV];
+
+export default {
+    IS_FINSMART,
+    ...Environment,
+    API_BASE_URL,
+    ENV,
+    BUCKET_ENV
+};
