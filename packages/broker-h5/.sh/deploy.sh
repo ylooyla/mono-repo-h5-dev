@@ -75,16 +75,6 @@ git config --local user.name "web-public"
 echo docs build
 sh ./packages/broker-h5/.sh/docs-build.sh
 
-# echo switch node version to 16
-# n 16
-
-# echo pwd
-# pwd
-
-# echo pnpm i
-# pnpm -v
-# pnpm install --registry=https://registry.npmmirror.com/ --no-frozen-lockfile
-
 echo build library
 pnpm build
 
@@ -97,10 +87,14 @@ echo "git add begin"
 echo "cd /home/gitlab-runner/builds/9c087466/0/MTE/web/broker-h5"
 cd /home/gitlab-runner/builds/9c087466/0/MTE/web/broker-h5
 git add -A .
+
 # 判断本地文件是否有更改
 if ! git diff-index --quiet HEAD; then
     echo "git commit begin"
     git commit -m "release new version"
+
+    # 推送到master分支
+    git push origin master
 fi
 
 generateTag
