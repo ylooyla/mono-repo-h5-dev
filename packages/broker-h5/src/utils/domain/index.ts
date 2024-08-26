@@ -76,6 +76,8 @@ const getDomain = (appType: AppType, environment: Environment): string => {
       HZ: ORIGIN,
       BUCKET: getBucket(false, ENV, brokerType),
       BUCKET_PRIVATE: getBucket(true, ENV, brokerType),
+      M: `http://${proxyType}-m-uat.feisima.com`,
+      ADMIN: `http://${proxyType}-admin-uat.feisima.com`,
     },
     DEV: {
       JY: `${protocol}//${proxyType}-jy-${environment}.feisima.com`,
@@ -90,12 +92,16 @@ const getDomain = (appType: AppType, environment: Environment): string => {
       HZ: `${protocol}//hz-${environment}.finsmart.sg`,
       BUCKET: getBucket(false, ENV, brokerType),
       BUCKET_PRIVATE: getBucket(true, ENV, brokerType),
+      M: `${protocol}//${proxyType}-m-${environment}.feisima.com`,
+      ADMIN: `${protocol}//${proxyType}-admin-${environment}.feisima.com`,
     },
     PRO: {
       JY: `${protocol}//${proxyType}-jy.feisima.com`,
       HZ: `${protocol}//hz.finsmart.sg`,
       BUCKET: getBucket(false, ENV, brokerType),
       BUCKET_PRIVATE: getBucket(true, ENV, brokerType),
+      M: `${protocol}//${proxyType}-m.feisima.com`,
+      ADMIN: `${protocol}//${proxyType}-admin.feisima.com`,
     },
   }
 
