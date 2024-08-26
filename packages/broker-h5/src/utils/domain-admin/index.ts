@@ -87,55 +87,77 @@ const getMHost = (env: EnvironmentType): string | null => {
     return BROKER_M_HOST_MAP[env][appType] || null;
 };
 
-const getBucket = (isPrivate = false, env: EnvironmentType = ENV, appType: number = getAppType()): string => {
-    const mte_uat_bucket = 'web-static-mte-uat-1319870113.cos.accelerate.myqcloud.com';
-    const mte_uat_bucket_private = 'web-mte-uat-1319870113.cos.accelerate.myqcloud.com';
+const getBucket = (isPrivate = false, env: EnvironmentType = ENV): string => {
+  const mte_uat_bucket = 'web-static-mte-uat-1319870113.cos.accelerate.myqcloud.com';
+  const mte_uat_bucket_private = 'web-mte-uat-1319870113.cos.accelerate.myqcloud.com';
+  const finsmart_uat_bucket = 'web-static-finsmart-uat-1319870113.cos.accelerate.myqcloud.com';
+  const finsmart_uat_bucket_private = 'web-finsmart-uat-1319870113.cos.accelerate.myqcloud.com';
 
-    const BUCKET_MAP: Record<string, Record<string, Record<number, string>>> = {
-        LOCAL: {
-            PUBLIC: {
-                [APP_TYPES.MTE]: mte_uat_bucket,
-                [APP_TYPES.MERCURY]: mte_uat_bucket,
-                [APP_TYPES.TA]: mte_uat_bucket,
-            },
-            PRIVATE: {
-                [APP_TYPES.MTE]: mte_uat_bucket_private,
-                [APP_TYPES.MERCURY]: mte_uat_bucket_private,
-                [APP_TYPES.TA]: mte_uat_bucket_private,
-            }
-        },
-        UAT: {
-            PUBLIC: {
-                [APP_TYPES.MTE]: mte_uat_bucket,
-                [APP_TYPES.MERCURY]: mte_uat_bucket,
-                [APP_TYPES.TA]: mte_uat_bucket,
-            },
-            PRIVATE: {
-                [APP_TYPES.MTE]: mte_uat_bucket_private,
-                [APP_TYPES.MERCURY]: mte_uat_bucket_private,
-                [APP_TYPES.TA]: mte_uat_bucket_private,
-            }
-        },
-        PROD: {
-            PUBLIC: {
-                [APP_TYPES.MTE]: 'web-static-mte-prd-1319870113.cos.accelerate.myqcloud.com',
-                [APP_TYPES.MERCURY]: 'web-static-mercury-prd-1319870113.cos.accelerate.myqcloud.com',
-                [APP_TYPES.TA]: 'web-static-ta-prd-1319870113.cos.accelerate.myqcloud.com',
-            },
-            PRIVATE: {
-                [APP_TYPES.MTE]: 'web-mte-prd-1319870113.cos.accelerate.myqcloud.com',
-                [APP_TYPES.MERCURY]: 'web-mercury-prd-1319870113.cos.accelerate.myqcloud.com',
-                [APP_TYPES.TA]: 'web-ta-prd-1319870113.cos.accelerate.myqcloud.com',
-            }
-        }
-    };
+  const BUCKET_MAP: Record<string, Record<string, Record<string, string>>> = {
+      LOCAL: {
+          PUBLIC: {
+              'MTE': mte_uat_bucket,
+              'MERCURY': mte_uat_bucket,
+              'TA': mte_uat_bucket,
+              'FINSMART': finsmart_uat_bucket,
+          },
+          PRIVATE: {
+              'MTE': mte_uat_bucket_private,
+              'MERCURY': mte_uat_bucket_private,
+              'TA': mte_uat_bucket_private,
+              'FINSMART': finsmart_uat_bucket_private,
+          }
+      },
+      UAT: {
+          PUBLIC: {
+              'MTE': mte_uat_bucket,
+              'MERCURY': mte_uat_bucket,
+              'TA': mte_uat_bucket,
+              'FINSMART': finsmart_uat_bucket,
+          },
+          PRIVATE: {
+              'MTE': mte_uat_bucket_private,
+              'MERCURY': mte_uat_bucket_private,
+              'TA': mte_uat_bucket_private,
+              'FINSMART': finsmart_uat_bucket_private,
+          }
+      },
+      PROD: {
+          PUBLIC: {
+              'MTE': 'web-static-mte-prd-1319870113.cos.accelerate.myqcloud.com',
+              'MERCURY': 'web-static-mercury-prd-1319870113.cos.accelerate.myqcloud.com',
+              'TA': 'web-static-ta-prd-1319870113.cos.accelerate.myqcloud.com',
+              'FINSMART': 'web-static-finsmart-prd-1319870113.cos.accelerate.myqcloud.com',
+          },
+          PRIVATE: {
+              'MTE': 'web-mte-prd-1319870113.cos.accelerate.myqcloud.com',
+              'MERCURY': 'web-mercury-prd-1319870113.cos.accelerate.myqcloud.com',
+              'TA': 'web-ta-prd-1319870113.cos.accelerate.myqcloud.com',
+              'FINSMART': 'web-finsmart-prd-1319870113.cos.accelerate.myqcloud.com',
+          }
+      }
+  };
 
-    BUCKET_MAP.LOCAL = BUCKET_MAP.UAT;
+  BUCKET_MAP.LOCAL = BUCKET_MAP.UAT;
 
-    const accessType = isPrivate ? 'PRIVATE' : 'PUBLIC';
+  const accessType = isPrivate ? 'PRIVATE' : 'PUBLIC';
 
-    // console.log('getBucket:', { env, accessType, appType });
-    return BUCKET_MAP[env][accessType][appType] || BUCKET_MAP.PROD.PUBLIC[APP_TYPES.MTE]; // 默认返回 MTE 生产公共桶
+  let systemKey: string | null = null;
+  if (SYSTEM.MTE) {
+      systemKey = 'MTE';
+  } else if (SYSTEM.MERCURY) {
+      systemKey = 'MERCURY';
+  } else if (SYSTEM.TA) {
+      systemKey = 'TA';
+  } else if (SYSTEM.FINSMART) {
+      systemKey = 'FINSMART';
+  }
+
+  if (systemKey) {
+      return BUCKET_MAP[env][accessType][systemKey] || BUCKET_MAP.PROD.PUBLIC['MTE']; // 默认返回 MTE 生产公共桶
+  }
+
+  return BUCKET_MAP.PROD.PUBLIC['MTE']; // 如果没有匹配的系统，返回默认的 MTE 公共桶
 };
 
 const getBucketEnv = (): string => {
@@ -163,8 +185,8 @@ const MAP_API: Record<string, Record<string, string>> = {
         OPEN: ORIGIN,
         UP: ORIGIN + UPLOAD_PATH,
         MH: `${PROTOCOL}//${getMHost('UAT')}`,
-        BUCKET: getBucket(false, 'UAT', appType),
-        BUCKET_PRIVATE: getBucket(true, 'UAT', appType)
+        BUCKET: getBucket(false, 'UAT'),
+        BUCKET_PRIVATE: getBucket(true, 'UAT')
     },
     UAT: {
         ADMIN: ORIGIN,
@@ -172,8 +194,8 @@ const MAP_API: Record<string, Record<string, string>> = {
         OPEN: `${PROTOCOL}//open-uat.finsmart.sg`,
         UP: 'http://wj-uat.yxzq.com' + UPLOAD_PATH,
         MH: `${PROTOCOL}//${getMHost('UAT')}`,
-        BUCKET: getBucket(false, 'UAT', appType),
-        BUCKET_PRIVATE: getBucket(true, 'UAT', appType)
+        BUCKET: getBucket(false, 'UAT'),
+        BUCKET_PRIVATE: getBucket(true, 'UAT')
     },
     PROD: {
         ADMIN: ORIGIN,
@@ -181,8 +203,8 @@ const MAP_API: Record<string, Record<string, string>> = {
         OPEN: `${PROTOCOL}//open.finsmart.sg`,
         UP: 'https://wj.yxzq.com' + UPLOAD_PATH, // 待废弃
         MH: `${PROTOCOL}//${getMHost('PROD')}`,
-        BUCKET: getBucket(false, 'PROD', appType),
-        BUCKET_PRIVATE: getBucket(true, 'PROD', appType)
+        BUCKET: getBucket(false, 'PROD'),
+        BUCKET_PRIVATE: getBucket(true, 'PROD')
     }
 };
 
