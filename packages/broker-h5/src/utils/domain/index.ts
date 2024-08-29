@@ -97,7 +97,7 @@ const getDomain = (appType: AppType, environment: Environment): string => {
     },
     PRO: {
       JY: `${protocol}//${proxyType}-jy.feisima.com`,
-      HZ: `${protocol}//hz.finsmart.sg`,
+      HZ: `${protocol}//hz.feisima.com`,
       BUCKET: getBucket(false, ENV, brokerType),
       BUCKET_PRIVATE: getBucket(true, ENV, brokerType),
       M: `${protocol}//${proxyType}-m.feisima.com`,
