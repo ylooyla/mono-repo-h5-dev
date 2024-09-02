@@ -218,10 +218,10 @@ const MAP_API: Record<string, Record<string, string>> = {
   },
 }
 
-console.log('ENV==>', ENV)
-console.log('appType', appType)
-console.log('MAP_API:', MAP_API)
-console.log('API_BASE_URL', MAP_API[ENV])
+console.log('broker-h5 ENV==>', ENV)
+console.log('broker-h5 appType', appType)
+console.log('broker-h5 MAP_API:', MAP_API)
+console.log('broker-h5 API_BASE_URL', MAP_API[ENV])
 
 const API_BASE_URL = MAP_API[ENV]
 
