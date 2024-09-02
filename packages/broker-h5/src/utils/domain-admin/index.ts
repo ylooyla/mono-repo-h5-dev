@@ -41,6 +41,8 @@ const SYSTEM = {
 
 const IS_FINSMART = SYSTEM.FINSMART
 const IS_MTE = SYSTEM.MTE
+const IS_MERCURY = SYSTEM.MERCURY
+const IS_TA = SYSTEM.TA
 
 const APP_TYPES = {
   MTE: 1001,
@@ -224,13 +226,17 @@ console.log(' MAP_API[ENV]', MAP_API[ENV])
 
 const API_BASE_URL = MAP_API[ENV]
 
-export { API_BASE_URL, IS_FINSMART, IS_MTE, appType, ENV, BUCKET_ENV, SYSTEM }
+export { API_BASE_URL, IS_FINSMART, IS_MTE, IS_MERCURY, IS_TA, appType, ENV, BUCKET_ENV, SYSTEM }
 
 export default {
   MAP_API,
   IS_FINSMART,
-  ...Environment,
+  IS_MTE,
+  IS_MERCURY,
+  IS_TA,
+  SYSTEM,
   API_BASE_URL,
   ENV,
   BUCKET_ENV,
+  ...Environment,
 }
