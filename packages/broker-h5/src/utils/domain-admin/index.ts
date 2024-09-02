@@ -29,11 +29,12 @@ const Environment = {
 
 const ENV = envName
 
-
 const SYSTEM = {
   //@ts-ignore
   FINSMART:
-    HOSTNAME.includes('finsmart.') || process.env.VUE_APP_ENV === 'finsmart',
+    HOSTNAME.includes('finsmart.') ||
+    process.env.VUE_APP_ENV === 'finsmart' ||
+    process.env.VUE_APP_ENV === 'FINSMART',
   MTE: HOSTNAME.includes('mtesecurities.') || HOSTNAME.includes('mte-'),
   MERCURY: HOSTNAME.includes('mercury-'),
   TA: HOSTNAME.includes('ta-'),
@@ -168,7 +169,7 @@ const getBucket = (isPrivate = false, env: EnvironmentType = ENV): string => {
     ) // 默认返回 MTE 桶
   }
 
-  return  BUCKET_MAP[env][accessType]['MTE'] // 如果没有匹配的系统，返回默认的 MTE 桶
+  return BUCKET_MAP[env][accessType]['MTE'] // 如果没有匹配的系统，返回默认的 MTE 桶
 }
 
 const getBucketEnv = (): string => {
@@ -187,14 +188,12 @@ const getBucketEnv = (): string => {
 
 const BUCKET_ENV = getBucketEnv()
 
-const UPLOAD_PATH = '/news-upload/api/v1/file'
-
 const MAP_API: Record<string, Record<string, string>> = {
   LOCAL: {
     ADMIN: ORIGIN,
     HZ: ORIGIN,
+    HZ_OPEN: ORIGIN,
     OPEN: ORIGIN,
-    UP: ORIGIN + UPLOAD_PATH,
     MH: `${PROTOCOL}//${getMHost('UAT')}`,
     BUCKET: getBucket(false, 'UAT'),
     BUCKET_PRIVATE: getBucket(true, 'UAT'),
@@ -202,8 +201,8 @@ const MAP_API: Record<string, Record<string, string>> = {
   UAT: {
     ADMIN: ORIGIN,
     HZ: `${PROTOCOL}//hz-uat.finsmart.sg`,
+    HZ_OPEN: `${PROTOCOL}//hz-uat.finsmart.sg`,
     OPEN: `${PROTOCOL}//open-uat.finsmart.sg`,
-    UP: 'http://wj-uat.yxzq.com' + UPLOAD_PATH,
     MH: `${PROTOCOL}//${getMHost('UAT')}`,
     BUCKET: getBucket(false, 'UAT'),
     BUCKET_PRIVATE: getBucket(true, 'UAT'),
@@ -211,8 +210,8 @@ const MAP_API: Record<string, Record<string, string>> = {
   PROD: {
     ADMIN: ORIGIN,
     HZ: `${PROTOCOL}//hz.feisima.com`,
-    OPEN: `${PROTOCOL}//hz-open.feisima.com`,
-    UP: 'https://wj.yxzq.com' + UPLOAD_PATH, // 待废弃
+    HZ_OPEN: `${PROTOCOL}//hz-open.feisima.com:8443`, // 待使用，admin侧hz的域名，只有生产申请了，暂时没用到
+    OPEN: `${PROTOCOL}//open.finsmart.sg`,
     MH: `${PROTOCOL}//${getMHost('PROD')}`,
     BUCKET: getBucket(false, 'PROD'),
     BUCKET_PRIVATE: getBucket(true, 'PROD'),
@@ -226,17 +225,28 @@ console.log('API_BASE_URL', MAP_API[ENV])
 
 const API_BASE_URL = MAP_API[ENV]
 
-export { API_BASE_URL, IS_FINSMART, IS_MTE, IS_MERCURY, IS_TA, appType, ENV, BUCKET_ENV, SYSTEM }
-
-export default {
-  MAP_API,
+export {
+  API_BASE_URL,
   IS_FINSMART,
   IS_MTE,
   IS_MERCURY,
   IS_TA,
-  SYSTEM,
-  API_BASE_URL,
+  appType,
   ENV,
   BUCKET_ENV,
+  SYSTEM,
+}
+
+export default {
   ...Environment,
+  MAP_API,
+  API_BASE_URL,
+  IS_FINSMART,
+  IS_MTE,
+  IS_MERCURY,
+  IS_TA,
+  appType,
+  ENV,
+  BUCKET_ENV,
+  SYSTEM,
 }
