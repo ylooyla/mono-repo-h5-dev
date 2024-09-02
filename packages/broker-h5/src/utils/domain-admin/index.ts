@@ -34,7 +34,7 @@ const SYSTEM = {
   FINSMART:
     HOSTNAME.includes('finsmart.') ||
     process.env.VUE_APP_ENV === 'finsmart' ||
-    process.env.VUE_APP_ENV === 'FINSMART',
+    process.env.VUE_APP_NAME === 'FINSMART',
   MTE: HOSTNAME.includes('mtesecurities.') || HOSTNAME.includes('mte-'),
   MERCURY: HOSTNAME.includes('mercury-'),
   TA: HOSTNAME.includes('ta-'),
