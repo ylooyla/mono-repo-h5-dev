@@ -28,7 +28,7 @@ const Environment = {
 }
 
 const ENV = envName
-console.log('ENV==>', ENV)
+
 
 const SYSTEM = {
   //@ts-ignore
@@ -165,10 +165,10 @@ const getBucket = (isPrivate = false, env: EnvironmentType = ENV): string => {
   if (systemKey) {
     return (
       BUCKET_MAP[env][accessType][systemKey] || BUCKET_MAP.PROD.PUBLIC['MTE']
-    ) // 默认返回 MTE 生产公共桶
+    ) // 默认返回 MTE 桶
   }
 
-  return BUCKET_MAP.PROD.PUBLIC['MTE'] // 如果没有匹配的系统，返回默认的 MTE 公共桶
+  return  BUCKET_MAP[env][accessType]['MTE'] // 如果没有匹配的系统，返回默认的 MTE 桶
 }
 
 const getBucketEnv = (): string => {
@@ -219,10 +219,10 @@ const MAP_API: Record<string, Record<string, string>> = {
   },
 }
 
-
+console.log('ENV==>', ENV)
 console.log('appType', appType)
 console.log('MAP_API:', MAP_API)
-console.log(' MAP_API[ENV]', MAP_API[ENV])
+console.log('API_BASE_URL', MAP_API[ENV])
 
 const API_BASE_URL = MAP_API[ENV]
 
