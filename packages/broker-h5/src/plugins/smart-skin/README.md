@@ -1,14 +1,12 @@
-## SmartSkin：web主题颜色切换 ts
+## SmartSkin：web 主题颜色切换 ts
 
-1. 支持web主题颜色切换
+1. 支持 web 主题颜色切换
 2. 方便调试切换主题颜色
 
 ## 使用方法
 
-
 ```ts
 import { SmartSkin } from 'broker-h5/es/smart-skin'
-
 
 // export interface IOptions {
 //     skinTypeList: Array<string> // 多种颜色情况下所有的主题class
@@ -21,12 +19,12 @@ import { SmartSkin } from 'broker-h5/es/smart-skin'
 
 // 创建实例
 const smartSkin = new SmartSkin({
-    skinTypeList: ['app__white_theme', 'app__black_theme', 'app__blue_theme'],
-    currentSkin: `app__${getUaValue('skinType')}_theme`,
-    darkSkinType: `app__${getUaValue('skinType')}_theme`,
-    lightSkinStype: 'app__white_theme',
-    followUpSystem: false, // 此处iOS app内设置true
-    debugger: DOMAIN.IS_LOCAL_DEV, 
+  skinTypeList: ['app__white_theme', 'app__black_theme', 'app__blue_theme'],
+  currentSkin: `app__${getUaValue('skinType')}_theme`,
+  darkSkinType: `app__${getUaValue('skinType')}_theme`,
+  lightSkinStype: 'app__white_theme',
+  followUpSystem: false, // 此处iOS app内设置true
+  debugger: DOMAIN.IS_LOCAL_DEV,
 })
 
 // 皮肤初始化
@@ -88,4 +86,3 @@ changeSkinType()
 }
 
 ```
-
