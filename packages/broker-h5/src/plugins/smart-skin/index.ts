@@ -1,4 +1,3 @@
-
 export interface IOptions {
   skinTypeList: Array<string> // 多种颜色情况下所有的主题class
   currentSkin: string // 传入默认皮肤主题
@@ -17,18 +16,31 @@ export class SmartSkin {
       this.options.currentSkin || this.options.skinTypeList[0]
   }
 
+  /**
+   * @description: The entry point of the SmartSkin plugin.
+   *               It will initialize the skin class and listen to the system's dark mode event.
+   * @return {*}
+   */
   init() {
+    // Check if the skinTypeList is empty
     if (this.options.skinTypeList.length === 0) {
       console.error(`skinTypeList cannot be empty`)
       return
     }
+
+    // Apply the current skin type
     if (this.options.currentSkin) {
       this.changeSkinType(this.options.currentSkin)
     }
-    // 监听系统深色模式,安卓无效，不用判断，本身不会触发
+
+    // Listen to the system's dark mode event
     if (this.options.followUpSystem) {
       const matchMedia = window.matchMedia('(prefers-color-scheme: dark)')
+
+      // Trigger the event once at the beginning
       this._followUpSystem(matchMedia)
+
+      // Add a listener to the event
       if (matchMedia && matchMedia.addEventListener) {
         matchMedia.addEventListener('change', (ev) => {
           this._followUpSystem(ev)
@@ -39,6 +51,8 @@ export class SmartSkin {
         })
       }
     }
+
+    // If the debugger is enabled, set it up
     this.options.debugger && this.setupDarkModeDebugger()
   }
 
@@ -144,11 +158,9 @@ export class SmartSkin {
   }
 }
 // 动态加载样式
-export const loadStylesheet = async (theme='mte') => {
+export const loadStylesheet = async (theme = 'mte') => {
   try {
-    import(
-      `broker-h5/es/plugins/smart-skin/theme/${theme}/styles/index.css`
-    )
+    import(`broker-h5/es/plugins/smart-skin/theme/${theme}/styles/index.css`)
     console.log(`Stylesheet for ${theme} loaded successfully.`)
   } catch (error) {
     console.error(`Error loading stylesheet for ${theme}:`, error)
