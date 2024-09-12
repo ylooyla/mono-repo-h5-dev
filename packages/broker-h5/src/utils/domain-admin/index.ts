@@ -38,138 +38,49 @@ const SYSTEM = {
   MTE: HOSTNAME.includes('mtesecurities.') || HOSTNAME.includes('mte-'),
   MERCURY: HOSTNAME.includes('mercury-'),
   TA: HOSTNAME.includes('ta-'),
+  GC: HOSTNAME.includes('GCSECINT') || HOSTNAME.includes('gcsecint'),
 }
 
 const IS_FINSMART = SYSTEM.FINSMART
 const IS_MTE = SYSTEM.MTE
 const IS_MERCURY = SYSTEM.MERCURY
 const IS_TA = SYSTEM.TA
+const IS_GC = SYSTEM.GC
 
 const APP_TYPES = {
   MTE: 1001,
   MERCURY: 1002,
   TA: 1003,
+  GC: 1004,
 } as const
 
+const APP_TYPE_KEY_MAP: any = Object.keys(APP_TYPES).reduce((map, key) => {
+  map[APP_TYPES[key as keyof typeof APP_TYPES]] = key.toLowerCase()
+  return map
+}, {} as Record<(typeof APP_TYPES)[keyof typeof APP_TYPES], string>)
+
 const getAppType = (): number => {
-  if (SYSTEM.MTE) {
-    return APP_TYPES.MTE
-  } else if (SYSTEM.MERCURY) {
-    return APP_TYPES.MERCURY
-  } else if (SYSTEM.TA) {
-    return APP_TYPES.TA
-  } else {
-    return APP_TYPES.MERCURY // default appType
-  }
+  if (SYSTEM.MTE) return APP_TYPES.MTE
+  if (SYSTEM.MERCURY) return APP_TYPES.MERCURY
+  if (SYSTEM.TA) return APP_TYPES.TA
+  if (SYSTEM.GC) return APP_TYPES.GC
+  return APP_TYPES.MERCURY
 }
 
 const appType = getAppType()
 
 const getMHost = (env: EnvironmentType): string | null => {
-  const BROKER_M_HOST_MAP: Record<string, Record<number, string>> = {
-    LOCAL: {
-      [APP_TYPES.MTE]: 'mte-m-uat.feisima.com',
-      [APP_TYPES.MERCURY]: 'ta-m-uat.feisima.com', // uat环境与ta共用域名
-      [APP_TYPES.TA]: 'ta-m-uat.feisima.com',
-    },
-    UAT: {
-      [APP_TYPES.MTE]: 'mte-m-uat.feisima.com',
-      [APP_TYPES.MERCURY]: 'ta-m-uat.feisima.com',
-      [APP_TYPES.TA]: 'ta-m-uat.feisima.com',
-    },
-    PROD: {
-      [APP_TYPES.MTE]: 'mte-m.feisima.com',
-      [APP_TYPES.MERCURY]: 'mercury-m.feisima.com',
-      [APP_TYPES.TA]: 'ta-m.feisima.com',
-    },
-  }
-  BROKER_M_HOST_MAP.LOCAL = BROKER_M_HOST_MAP.UAT
-
   if (IS_FINSMART) {
     return env === 'UAT' ? 'm-uat.finsmart.sg' : 'm.finsmart.sg'
   }
-  return BROKER_M_HOST_MAP[env][appType] || null
-}
-
-const getBucket = (isPrivate = false, env: EnvironmentType = ENV): string => {
-  const mte_uat_bucket =
-    'web-static-mte-uat-1319870113.cos.accelerate.myqcloud.com'
-  const mte_uat_bucket_private =
-    'web-mte-uat-1319870113.cos.accelerate.myqcloud.com'
-  const finsmart_uat_bucket =
-    'web-static-finsmart-uat-1319870113.cos.accelerate.myqcloud.com'
-  const finsmart_uat_bucket_private =
-    'web-finsmart-uat-1319870113.cos.accelerate.myqcloud.com'
-
-  const BUCKET_MAP: Record<string, Record<string, Record<string, string>>> = {
-    LOCAL: {
-      PUBLIC: {
-        MTE: mte_uat_bucket,
-        MERCURY: mte_uat_bucket,
-        TA: mte_uat_bucket,
-        FINSMART: finsmart_uat_bucket,
-      },
-      PRIVATE: {
-        MTE: mte_uat_bucket_private,
-        MERCURY: mte_uat_bucket_private,
-        TA: mte_uat_bucket_private,
-        FINSMART: finsmart_uat_bucket_private,
-      },
-    },
-    UAT: {
-      PUBLIC: {
-        MTE: mte_uat_bucket,
-        MERCURY: mte_uat_bucket,
-        TA: mte_uat_bucket,
-        FINSMART: finsmart_uat_bucket,
-      },
-      PRIVATE: {
-        MTE: mte_uat_bucket_private,
-        MERCURY: mte_uat_bucket_private,
-        TA: mte_uat_bucket_private,
-        FINSMART: finsmart_uat_bucket_private,
-      },
-    },
-    PROD: {
-      PUBLIC: {
-        MTE: 'web-static-mte-prd-1319870113.cos.accelerate.myqcloud.com',
-        MERCURY:
-          'web-static-mercury-prd-1319870113.cos.accelerate.myqcloud.com',
-        TA: 'web-static-ta-prd-1319870113.cos.accelerate.myqcloud.com',
-        FINSMART:
-          'web-static-finsmart-prd-1319870113.cos.accelerate.myqcloud.com',
-      },
-      PRIVATE: {
-        MTE: 'web-mte-prd-1319870113.cos.accelerate.myqcloud.com',
-        MERCURY: 'web-mercury-prd-1319870113.cos.accelerate.myqcloud.com',
-        TA: 'web-ta-prd-1319870113.cos.accelerate.myqcloud.com',
-        FINSMART: 'web-finsmart-prd-1319870113.cos.accelerate.myqcloud.com',
-      },
-    },
+  const SUFFIX_MAP: Partial<Record<EnvironmentType, string>> = {
+    LOCAL: 'm-uat.feisima.com',
+    UAT: 'm-uat.feisima.com',
+    PROD: 'm.feisima.com',
   }
-
-  BUCKET_MAP.LOCAL = BUCKET_MAP.UAT
-
-  const accessType = isPrivate ? 'PRIVATE' : 'PUBLIC'
-
-  let systemKey: string | null = null
-  if (SYSTEM.MTE) {
-    systemKey = 'MTE'
-  } else if (SYSTEM.MERCURY) {
-    systemKey = 'MERCURY'
-  } else if (SYSTEM.TA) {
-    systemKey = 'TA'
-  } else if (SYSTEM.FINSMART) {
-    systemKey = 'FINSMART'
-  }
-
-  if (systemKey) {
-    return (
-      BUCKET_MAP[env][accessType][systemKey] || BUCKET_MAP.PROD.PUBLIC['MTE']
-    ) // 默认返回 MTE 桶
-  }
-
-  return BUCKET_MAP[env][accessType]['MTE'] // 如果没有匹配的系统，返回默认的 MTE 桶
+  const hostSuffix = SUFFIX_MAP[env]
+  const hostPrefix = APP_TYPE_KEY_MAP[appType]
+  return `${hostPrefix}-${hostSuffix}`
 }
 
 const getBucketEnv = (): string => {
@@ -195,8 +106,12 @@ const MAP_API: Record<string, Record<string, string>> = {
     HZ_OPEN: ORIGIN,
     OPEN: ORIGIN,
     MH: `${PROTOCOL}//${getMHost('UAT')}`,
-    BUCKET: getBucket(false, 'UAT'),
-    BUCKET_PRIVATE: getBucket(true, 'UAT'),
+    BUCKET: `web-static-${
+      IS_FINSMART ? 'finsmart' : APP_TYPE_KEY_MAP[appType]
+    }-uat-1319870113.cos.accelerate.myqcloud.com`,
+    BUCKET_PRIVATE: `web-${
+      IS_FINSMART ? 'finsmart' : APP_TYPE_KEY_MAP[appType]
+    }-uat-1319870113.cos.accelerate.myqcloud.com`,
   },
   UAT: {
     ADMIN: ORIGIN,
@@ -204,8 +119,12 @@ const MAP_API: Record<string, Record<string, string>> = {
     HZ_OPEN: `${PROTOCOL}//hz-uat.finsmart.sg`,
     OPEN: `${PROTOCOL}//open-uat.finsmart.sg`,
     MH: `${PROTOCOL}//${getMHost('UAT')}`,
-    BUCKET: getBucket(false, 'UAT'),
-    BUCKET_PRIVATE: getBucket(true, 'UAT'),
+    BUCKET: `web-static-${
+      IS_FINSMART ? 'finsmart' : APP_TYPE_KEY_MAP[appType]
+    }-uat-1319870113.cos.accelerate.myqcloud.com`,
+    BUCKET_PRIVATE: `web-${
+      IS_FINSMART ? 'finsmart' : APP_TYPE_KEY_MAP[appType]
+    }-uat-1319870113.cos.accelerate.myqcloud.com`,
   },
   PROD: {
     ADMIN: ORIGIN,
@@ -213,8 +132,12 @@ const MAP_API: Record<string, Record<string, string>> = {
     HZ_OPEN: `${PROTOCOL}//hz-open.feisima.com:8443`, // 待使用，admin侧hz的域名，只有生产申请了，暂时没用到
     OPEN: `${PROTOCOL}//open.finsmart.sg`,
     MH: `${PROTOCOL}//${getMHost('PROD')}`,
-    BUCKET: getBucket(false, 'PROD'),
-    BUCKET_PRIVATE: getBucket(true, 'PROD'),
+    BUCKET: `web-static-${
+      IS_FINSMART ? 'finsmart' : APP_TYPE_KEY_MAP[appType]
+    }-prd-1319870113.cos.accelerate.myqcloud.com`,
+    BUCKET_PRIVATE: `web-${
+      IS_FINSMART ? 'finsmart' : APP_TYPE_KEY_MAP[appType]
+    }-prd-1319870113.cos.accelerate.myqcloud.com`,
   },
 }
 
@@ -231,6 +154,7 @@ export {
   IS_MTE,
   IS_MERCURY,
   IS_TA,
+  IS_GC,
   appType,
   ENV,
   BUCKET_ENV,
@@ -245,6 +169,7 @@ export default {
   IS_MTE,
   IS_MERCURY,
   IS_TA,
+  IS_GC,
   appType,
   ENV,
   BUCKET_ENV,
