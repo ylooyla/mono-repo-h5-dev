@@ -107,10 +107,10 @@ const MAP_API: Record<string, Record<string, string>> = {
     OPEN: ORIGIN,
     MH: `${PROTOCOL}//${getMHost('UAT')}`,
     BUCKET: `web-static-${
-      IS_FINSMART ? 'finsmart' : APP_TYPE_KEY_MAP[appType]
+      IS_FINSMART ? 'finsmart' : 'mte'
     }-uat-1319870113.cos.accelerate.myqcloud.com`,
     BUCKET_PRIVATE: `web-${
-      IS_FINSMART ? 'finsmart' : APP_TYPE_KEY_MAP[appType]
+      IS_FINSMART ? 'finsmart' : 'mte'
     }-uat-1319870113.cos.accelerate.myqcloud.com`,
   },
   UAT: {
@@ -120,10 +120,10 @@ const MAP_API: Record<string, Record<string, string>> = {
     OPEN: `${PROTOCOL}//open-uat.finsmart.sg`,
     MH: `${PROTOCOL}//${getMHost('UAT')}`,
     BUCKET: `web-static-${
-      IS_FINSMART ? 'finsmart' : APP_TYPE_KEY_MAP[appType]
+      IS_FINSMART ? 'finsmart' : 'mte' // uat环境白标默认只有mte桶
     }-uat-1319870113.cos.accelerate.myqcloud.com`,
     BUCKET_PRIVATE: `web-${
-      IS_FINSMART ? 'finsmart' : APP_TYPE_KEY_MAP[appType]
+      IS_FINSMART ? 'finsmart' : 'mte'
     }-uat-1319870113.cos.accelerate.myqcloud.com`,
   },
   PROD: {
