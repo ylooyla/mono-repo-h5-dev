@@ -68,6 +68,23 @@ export const APP_NAME = getAppName()
 
 export const lang = langMap.get(getUaValue('langType')) || 'zhCHS'
 
+const langTypeRS = getUaValue('langType')
+
+export const langType = {
+  // 簡體
+  Ch: langTypeRS === '1',
+  // 繁體
+  Hk: langTypeRS === '2',
+  // 英文
+  En: langTypeRS === '3',
+  // 马来语
+  Ms: langTypeRS === '4',
+  // 泰语
+  Th: langTypeRS === '5',
+  // 日语
+  Ja: langTypeRS === '6',
+}
+
 // 设置标题
 export const setTitle = (title: string) => {
   document.title = title
@@ -89,7 +106,7 @@ export const setTitle = (title: string) => {
  * @returns {string} 1简体, 2繁体,3英文,4马来语
  */
 export const getLangType = (): string => {
-  return getUaValue('langType') || '2'
+  return getUaValue('langType') || '3'
 }
 
 /**
