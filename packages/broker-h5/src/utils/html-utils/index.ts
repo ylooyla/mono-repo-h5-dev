@@ -35,7 +35,7 @@ function getAppName() {
   if (appType || isLocal) {
     return APP_NAME_TYPE[appType] || 'mte'
   }
-  const broker = hostname.split('.')[0]
+  const broker = hostname.split('-')[0]
   return Object.values(APP_NAME_TYPE).includes(broker) ? broker : 'mte'
 }
 // 是否ios环境
