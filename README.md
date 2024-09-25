@@ -12,3 +12,4 @@
 build libiray 、build docs 、 generate tags commit msg with `--release`
 
 only build docs commit msg with `--docs`
+
