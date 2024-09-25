@@ -38,7 +38,7 @@ const SYSTEM = {
   MTE: HOSTNAME.includes('mtesecurities.') || HOSTNAME.includes('mte-'),
   MERCURY: HOSTNAME.includes('mercury-'),
   TA: HOSTNAME.includes('ta-'),
-  GC: HOSTNAME.includes('GCSECINT') || HOSTNAME.includes('gcsecint'),
+  GC: HOSTNAME.includes('GCSECINT') || HOSTNAME.includes('gcsecint') || HOSTNAME.includes('gc-'),
 }
 
 const IS_FINSMART = SYSTEM.FINSMART
