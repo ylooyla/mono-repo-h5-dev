@@ -32,8 +32,8 @@ const getDomain = (appName: AppType, environment: Environment): string => {
     LOCAL: {
       JY: ORIGIN,
       HZ: ORIGIN,
-      BUCKET: `web-${BROKER_NAME}-uat-1319870113.cos.accelerate.myqcloud.com`,
-      BUCKET_PRIVATE: `web-static-${BROKER_NAME}-uat-1319870113.cos.accelerate.myqcloud.com`,
+      BUCKET: `web-mte-uat-1319870113.cos.accelerate.myqcloud.com`,
+      BUCKET_PRIVATE: `web-static-mte-uat-1319870113.cos.accelerate.myqcloud.com`,
       M: `http://${BROKER_NAME}-m-uat.feisima.com`,
       ADMIN: `http://${BROKER_NAME}-admin-uat.feisima.com`,
     },
@@ -56,8 +56,8 @@ const getDomain = (appName: AppType, environment: Environment): string => {
     UAT: {
       JY: `${protocol}//${BROKER_NAME}-jy-uat.feisima.com`,
       HZ: `${protocol}//hz-uat.finsmart.sg`,
-      BUCKET: `web-${BROKER_NAME}-uat-1319870113.cos.accelerate.myqcloud.com`,
-      BUCKET_PRIVATE: `web-static-${BROKER_NAME}-uat-1319870113.cos.accelerate.myqcloud.com`,
+      BUCKET: `web-mte-uat-1319870113.cos.accelerate.myqcloud.com`,
+      BUCKET_PRIVATE: `web-static-mte-uat-1319870113.cos.accelerate.myqcloud.com`,
       M: `${protocol}//${BROKER_NAME}-m-uat.feisima.com`,
       ADMIN: `${protocol}//${BROKER_NAME}-admin-uat.feisima.com`,
     },
