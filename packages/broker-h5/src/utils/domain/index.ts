@@ -63,24 +63,15 @@ const getDomain = (appName: AppType, environment: Environment): string => {
     },
     PRO: {
       JY: (() => {
-        if (BROKER_NAME === APP_NAME_TYPE[1004]) {
-          return `${protocol}//jy.GCSECINT.com`
-        }
         return `${protocol}//${BROKER_NAME}-jy.feisima.com`
       })(),
       HZ: `${protocol}//hz.feisima.com`,
       BUCKET: `web-${BROKER_NAME}-prd-1319870113.cos.accelerate.myqcloud.com`,
       BUCKET_PRIVATE: `web-static-${BROKER_NAME}-prd-1319870113.cos.accelerate.myqcloud.com`,
       M: (() => {
-        if (BROKER_NAME === APP_NAME_TYPE[1004]) {
-          return `${protocol}//m.GCSECINT.com`
-        }
         return `${protocol}//${BROKER_NAME}-m.feisima.com`
       })(),
       ADMIN: (() => {
-        if (BROKER_NAME === APP_NAME_TYPE[1004]) {
-          return `${protocol}//admin.GCSECINT.com`
-        }
         return `${protocol}//${BROKER_NAME}-admin.feisima.com`
       })(),
     },
