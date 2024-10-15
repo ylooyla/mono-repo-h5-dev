@@ -31,6 +31,7 @@ const ENV = envName
 
 const SYSTEM = {
   //@ts-ignore
+  FINS: HOSTNAME.includes('fins-'),
   FINSMART:
     HOSTNAME.includes('finsmart.') ||
     process.env.VUE_APP_ENV === 'finsmart' ||
@@ -38,9 +39,13 @@ const SYSTEM = {
   MTE: HOSTNAME.includes('mtesecurities.') || HOSTNAME.includes('mte-'),
   MERCURY: HOSTNAME.includes('mercury-'),
   TA: HOSTNAME.includes('ta-'),
-  GC: HOSTNAME.includes('GCSECINT') || HOSTNAME.includes('gcsecint') || HOSTNAME.includes('gc-'),
+  GC:
+    HOSTNAME.includes('GCSECINT') ||
+    HOSTNAME.includes('gcsecint') ||
+    HOSTNAME.includes('gc-'),
 }
 
+const IS_FINS = SYSTEM.FINS
 const IS_FINSMART = SYSTEM.FINSMART
 const IS_MTE = SYSTEM.MTE
 const IS_MERCURY = SYSTEM.MERCURY
@@ -48,6 +53,7 @@ const IS_TA = SYSTEM.TA
 const IS_GC = SYSTEM.GC
 
 const APP_TYPES = {
+  FINS: 1000, // UAT环境标准版演示app
   MTE: 1001,
   MERCURY: 1002,
   TA: 1003,
@@ -106,8 +112,8 @@ const MAP_API: Record<string, Record<string, string>> = {
     HZ_OPEN: ORIGIN,
     OPEN: ORIGIN,
     MH: `${PROTOCOL}//${getMHost('UAT')}`,
-    FINSMART_BUCKET:`web-static-finsmart-uat-1319870113.cos.accelerate.myqcloud.com`,
-    FINSMART_BUCKET_PRIVATE:`web-finsmart-uat-1319870113.cos.accelerate.myqcloud.com`,
+    FINSMART_BUCKET: `web-static-finsmart-uat-1319870113.cos.accelerate.myqcloud.com`,
+    FINSMART_BUCKET_PRIVATE: `web-finsmart-uat-1319870113.cos.accelerate.myqcloud.com`,
     BUCKET: `web-static-${
       IS_FINSMART ? 'finsmart' : 'mte'
     }-uat-1319870113.cos.accelerate.myqcloud.com`,
@@ -121,8 +127,8 @@ const MAP_API: Record<string, Record<string, string>> = {
     HZ_OPEN: `${PROTOCOL}//hz-uat.finsmart.sg`,
     OPEN: `${PROTOCOL}//open-uat.finsmart.sg`,
     MH: `${PROTOCOL}//${getMHost('UAT')}`,
-    FINSMART_BUCKET:`web-static-finsmart-uat-1319870113.cos.accelerate.myqcloud.com`,
-    FINSMART_BUCKET_PRIVATE:`web-finsmart-uat-1319870113.cos.accelerate.myqcloud.com`,
+    FINSMART_BUCKET: `web-static-finsmart-uat-1319870113.cos.accelerate.myqcloud.com`,
+    FINSMART_BUCKET_PRIVATE: `web-finsmart-uat-1319870113.cos.accelerate.myqcloud.com`,
     BUCKET: `web-static-${
       IS_FINSMART ? 'finsmart' : 'mte' // uat环境白标默认只有mte桶
     }-uat-1319870113.cos.accelerate.myqcloud.com`,
@@ -136,8 +142,8 @@ const MAP_API: Record<string, Record<string, string>> = {
     HZ_OPEN: `${PROTOCOL}//hz-open.feisima.com:8443`, // 待使用，admin侧hz的域名，只有生产申请了，暂时没用到
     OPEN: `${PROTOCOL}//open.finsmart.sg`,
     MH: `${PROTOCOL}//${getMHost('PROD')}`,
-    FINSMART_BUCKET:`web-static-finsmart-prd-1319870113.cos.accelerate.myqcloud.com`,
-    FINSMART_BUCKET_PRIVATE:`web-finsmart-prd-1319870113.cos.accelerate.myqcloud.com`,
+    FINSMART_BUCKET: `web-static-finsmart-prd-1319870113.cos.accelerate.myqcloud.com`,
+    FINSMART_BUCKET_PRIVATE: `web-finsmart-prd-1319870113.cos.accelerate.myqcloud.com`,
     BUCKET: `web-static-${
       IS_FINSMART ? 'finsmart' : APP_TYPE_KEY_MAP[appType]
     }-prd-1319870113.cos.accelerate.myqcloud.com`,
@@ -156,6 +162,7 @@ const API_BASE_URL = MAP_API[ENV]
 
 export {
   API_BASE_URL,
+  IS_FINS,
   IS_FINSMART,
   IS_MTE,
   IS_MERCURY,
