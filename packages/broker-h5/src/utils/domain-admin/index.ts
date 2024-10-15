@@ -70,6 +70,7 @@ const getAppType = (): number => {
   if (SYSTEM.MERCURY) return APP_TYPES.MERCURY
   if (SYSTEM.TA) return APP_TYPES.TA
   if (SYSTEM.GC) return APP_TYPES.GC
+  if( SYSTEM.FINS) return APP_TYPES.FINS
   return APP_TYPES.MERCURY
 }
 
