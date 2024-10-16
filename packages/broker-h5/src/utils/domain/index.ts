@@ -1,5 +1,5 @@
-import { APP_NAME, APP_NAME_TYPE } from '../html-utils/index'
-const { protocol, host, origin, hostname, port } = window.location
+import { APP_NAME } from '../html-utils/index'
+const { protocol, host, hostname, port } = window.location
 const ORIGIN = `${protocol}//${hostname}${port && ':' + port}`
 type AppType = 'ta' | 'mte' | 'mercury'
 type Environment = 'LOCAL' | 'DEV' | 'SIT' | 'UAT' | 'PRO'
