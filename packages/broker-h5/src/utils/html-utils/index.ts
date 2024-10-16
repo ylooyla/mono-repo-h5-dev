@@ -15,6 +15,7 @@ export const getUaValue = (key: string) => {
   return value
 }
 export const APP_NAME_TYPE: any = {
+  1000: 'fins',
   1001: 'mte',
   1002: 'mercury',
   1003: 'ta',
