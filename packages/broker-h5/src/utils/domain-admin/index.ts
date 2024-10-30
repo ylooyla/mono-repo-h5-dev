@@ -73,9 +73,17 @@ const getAppType = (): number => {
   if( SYSTEM.FINS) return APP_TYPES.FINS
   return APP_TYPES.MERCURY
 }
+const getAppName = ()=>{
+  for (const [key, value] of Object.entries(SYSTEM)) {
+    if (value) {
+      return key.toLowerCase();
+    }
+  }
+  return '';
+}
 
 const appType = getAppType()
-const appName = APP_TYPE_KEY_MAP[appType]
+const appName = getAppName()
 
 const getMHost = (env: EnvironmentType): string | null => {
   if (IS_FINSMART) {
