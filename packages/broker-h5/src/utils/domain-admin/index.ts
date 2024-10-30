@@ -157,6 +157,7 @@ const MAP_API: Record<string, Record<string, string>> = {
 
 console.log('broker-h5 ENV==>', ENV)
 console.log('broker-h5 appType', appType)
+console.log('broker-h5  appName',  appName)
 console.log('broker-h5 MAP_API:', MAP_API)
 console.log('broker-h5 API_BASE_URL', MAP_API[ENV])
 
@@ -171,6 +172,7 @@ export {
   IS_TA,
   IS_GC,
   appType,
+  appName,
   ENV,
   BUCKET_ENV,
   SYSTEM,
@@ -180,6 +182,7 @@ export default {
   ...Environment,
   MAP_API,
   API_BASE_URL,
+  IS_FINS,
   IS_FINSMART,
   IS_MTE,
   IS_MERCURY,
