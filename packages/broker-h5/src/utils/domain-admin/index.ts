@@ -75,6 +75,7 @@ const getAppType = (): number => {
 }
 
 const appType = getAppType()
+const appName = APP_TYPE_KEY_MAP[appType]
 
 const getMHost = (env: EnvironmentType): string | null => {
   if (IS_FINSMART) {
@@ -185,6 +186,7 @@ export default {
   IS_TA,
   IS_GC,
   appType,
+  appName,
   ENV,
   BUCKET_ENV,
   SYSTEM,
