@@ -30,8 +30,8 @@ const getDomain = (appName: AppType, environment: Environment): string => {
     : appName
   const domains: any = {
     LOCAL: {
-      JY: ORIGIN,
-      HZ: ORIGIN,
+      JY: ORIGIN + '/proxy-jy-host',
+      HZ: ORIGIN + '/proxy-hz-host',
       BUCKET: `web-mte-uat-1319870113.cos.accelerate.myqcloud.com`,
       BUCKET_PRIVATE: `web-static-mte-uat-1319870113.cos.accelerate.myqcloud.com`,
       M: `http://${BROKER_NAME}-m-uat.feisima.com`,
