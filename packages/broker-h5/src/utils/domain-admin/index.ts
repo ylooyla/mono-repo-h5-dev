@@ -70,16 +70,16 @@ const getAppType = (): number => {
   if (SYSTEM.MERCURY) return APP_TYPES.MERCURY
   if (SYSTEM.TA) return APP_TYPES.TA
   if (SYSTEM.GC) return APP_TYPES.GC
-  if( SYSTEM.FINS) return APP_TYPES.FINS
+  if (SYSTEM.FINS) return APP_TYPES.FINS
   return APP_TYPES.MERCURY
 }
-const getAppName = ()=>{
+const getAppName = () => {
   for (const [key, value] of Object.entries(SYSTEM)) {
     if (value) {
-      return key.toLowerCase();
+      return key.toLowerCase()
     }
   }
-  return '';
+  return ''
 }
 
 const appType = getAppType()
@@ -117,10 +117,10 @@ const BUCKET_ENV = getBucketEnv()
 
 const MAP_API: Record<string, Record<string, string>> = {
   LOCAL: {
-    ADMIN: ORIGIN,
-    HZ: ORIGIN,
-    HZ_OPEN: ORIGIN,
-    OPEN: ORIGIN,
+    ADMIN: ORIGIN + '/proxy-admin-host',
+    HZ: ORIGIN + '/proxy-hz-host',
+    HZ_OPEN: ORIGIN + '/proxy-hz_open-host',
+    OPEN: ORIGIN + '/proxy-open-host',
     MH: `${PROTOCOL}//${getMHost('UAT')}`,
     FINSMART_BUCKET: `web-static-finsmart-uat-1319870113.cos.accelerate.myqcloud.com`,
     FINSMART_BUCKET_PRIVATE: `web-finsmart-uat-1319870113.cos.accelerate.myqcloud.com`,
@@ -134,7 +134,7 @@ const MAP_API: Record<string, Record<string, string>> = {
   UAT: {
     ADMIN: ORIGIN,
     HZ: `${PROTOCOL}//hz-uat.finsmart.sg`,
-    HZ_OPEN: `${PROTOCOL}//hz-uat.finsmart.sg`,
+    HZ_OPEN: `${PROTOCOL}//hz-uat.finsmart.sg`, // uat没申请feisima
     OPEN: `${PROTOCOL}//open-uat.finsmart.sg`,
     MH: `${PROTOCOL}//${getMHost('UAT')}`,
     FINSMART_BUCKET: `web-static-finsmart-uat-1319870113.cos.accelerate.myqcloud.com`,
@@ -150,7 +150,7 @@ const MAP_API: Record<string, Record<string, string>> = {
     ADMIN: ORIGIN,
     HZ: `${PROTOCOL}//hz.feisima.com`,
     HZ_OPEN: `${PROTOCOL}//hz-open.feisima.com:8443`, // 待使用，admin侧hz的域名，只有生产申请了，暂时没用到
-    OPEN: `${PROTOCOL}//open.finsmart.sg`,
+    OPEN: `${PROTOCOL}//open.finsmart.sg`, // finsmart中台接口使用的域名
     MH: `${PROTOCOL}//${getMHost('PROD')}`,
     FINSMART_BUCKET: `web-static-finsmart-prd-1319870113.cos.accelerate.myqcloud.com`,
     FINSMART_BUCKET_PRIVATE: `web-finsmart-prd-1319870113.cos.accelerate.myqcloud.com`,
@@ -165,7 +165,7 @@ const MAP_API: Record<string, Record<string, string>> = {
 
 console.log('broker-h5 ENV==>', ENV)
 console.log('broker-h5 appType', appType)
-console.log('broker-h5  appName',  appName)
+console.log('broker-h5  appName', appName)
 console.log('broker-h5 MAP_API:', MAP_API)
 console.log('broker-h5 API_BASE_URL', MAP_API[ENV])
 
