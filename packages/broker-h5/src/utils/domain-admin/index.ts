@@ -31,18 +31,23 @@ const ENV = envName
 
 const SYSTEM = {
   //@ts-ignore
-  FINS: HOSTNAME.includes('fins-'),
+  FINS: HOSTNAME.includes('fins-') || process.env.VUE_APP_NAME === 'fins',
   FINSMART:
     HOSTNAME.includes('finsmart.') ||
     process.env.VUE_APP_ENV === 'finsmart' ||
     process.env.VUE_APP_NAME === 'FINSMART',
-  MTE: HOSTNAME.includes('mtesecurities.') || HOSTNAME.includes('mte-'),
-  MERCURY: HOSTNAME.includes('mercury-'),
-  TA: HOSTNAME.includes('ta-'),
+  MTE:
+    HOSTNAME.includes('mtesecurities.') ||
+    HOSTNAME.includes('mte-') ||
+    process.env.VUE_APP_NAME === 'mte',
+  MERCURY:
+    HOSTNAME.includes('mercury-') || process.env.VUE_APP_NAME === 'mercury',
+  TA: HOSTNAME.includes('ta-') || process.env.VUE_APP_NAME === 'ta',
   GC:
     HOSTNAME.includes('GCSECINT') ||
     HOSTNAME.includes('gcsecint') ||
-    HOSTNAME.includes('gc-'),
+    HOSTNAME.includes('gc-') ||
+    process.env.VUE_APP_NAME === 'gc',
 }
 
 const IS_FINS = SYSTEM.FINS
