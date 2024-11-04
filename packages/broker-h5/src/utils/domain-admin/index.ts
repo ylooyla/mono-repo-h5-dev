@@ -29,25 +29,20 @@ const Environment = {
 
 const ENV = envName
 
+const isMatchingSystem = (keywords: any, appName: any) => {
+  return (
+    keywords.some((keyword: string) => HOSTNAME.includes(keyword)) ||
+    process.env.VUE_APP_NAME === appName
+  )
+}
+
 const SYSTEM = {
-  //@ts-ignore
-  FINS: HOSTNAME.includes('fins-') || process.env.VUE_APP_NAME === 'fins',
-  FINSMART:
-    HOSTNAME.includes('finsmart.') ||
-    process.env.VUE_APP_ENV === 'finsmart' ||
-    process.env.VUE_APP_NAME === 'FINSMART',
-  MTE:
-    HOSTNAME.includes('mtesecurities.') ||
-    HOSTNAME.includes('mte-') ||
-    process.env.VUE_APP_NAME === 'mte',
-  MERCURY:
-    HOSTNAME.includes('mercury-') || process.env.VUE_APP_NAME === 'mercury',
-  TA: HOSTNAME.includes('ta-') || process.env.VUE_APP_NAME === 'ta',
-  GC:
-    HOSTNAME.includes('GCSECINT') ||
-    HOSTNAME.includes('gcsecint') ||
-    HOSTNAME.includes('gc-') ||
-    process.env.VUE_APP_NAME === 'gc',
+  FINS: isMatchingSystem(['fins-'], 'fins'),
+  FINSMART: isMatchingSystem(['finsmart.'], 'finsmart'),
+  MTE: isMatchingSystem(['mtesecurities.', 'mte-'], 'mte'),
+  MERCURY: isMatchingSystem(['mercury-'], 'mercury'),
+  TA: isMatchingSystem(['ta-'], 'ta'),
+  GC: isMatchingSystem(['GCSECINT', 'gcsecint', 'gc-'], 'gc'),
 }
 
 const IS_FINS = SYSTEM.FINS
