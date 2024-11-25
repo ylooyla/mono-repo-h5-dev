@@ -1,7 +1,7 @@
 .app__black_theme {
     // 主体颜色相关
     --theme-color-primary: #0091FF; // 主色，品牌色、链接
-    --theme-color-safe: #00C58D; // 绿涨色，安全色
+    --theme-color-safe: #00BA60; // 绿涨色，安全色
     --theme-color-sale: #FF295A; // 红跌色，卖出色
     --theme-color-grey: #ACACAC; // 平色 x
     --theme-color-warn: #FF7127; // 橙色，提醒 x
@@ -24,7 +24,7 @@
     // 分割线
     --split-color: rgba(255, 255, 255, 0.05);
     // 弹窗上的分割线
-    --popup-split-rgba: (255, 255, 255, 0.05);
+    --popup-split-color: rgba(255, 255, 255, 0.05);
     // 开关边框
     --switch-color: #rgba(255, 255, 255, 0.18);
     // 国家组件index
