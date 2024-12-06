@@ -16,7 +16,6 @@ import { SmartSkin } from 'broker-h5/es/smart-skin'
 //     lightSkinStype?: string // 跟随系统浅色模式
 //     debugger?: boolean // 是否开启调试
 // }
-
 // 创建实例
 const smartSkin = new SmartSkin({
   skinTypeList: ['app__white_theme', 'app__black_theme', 'app__blue_theme'],
