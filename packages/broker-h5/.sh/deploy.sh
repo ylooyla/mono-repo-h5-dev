@@ -86,6 +86,10 @@ echo "git add begin"
 
 echo "cd /home/gitlab-runner/builds/9c087466/0/MTE/web/broker-h5"
 cd /home/gitlab-runner/builds/9c087466/0/MTE/web/broker-h5
+
+echo git pull
+git pull
+
 git add -A .
 
 # 判断本地文件是否有更改
