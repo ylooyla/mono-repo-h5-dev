@@ -43,6 +43,7 @@ const SYSTEM = {
   MERCURY: isMatchingSystem(['mercury-'], 'mercury'),
   TA: isMatchingSystem(['ta-'], 'ta'),
   GC: isMatchingSystem(['GCSECINT', 'gcsecint', 'gc-'], 'gc'),
+  DCMSG: isMatchingSystem(['dcmsg-'], 'dcmsg'),
 }
 
 const IS_FINS = SYSTEM.FINS
@@ -51,6 +52,7 @@ const IS_MTE = SYSTEM.MTE
 const IS_MERCURY = SYSTEM.MERCURY
 const IS_TA = SYSTEM.TA
 const IS_GC = SYSTEM.GC
+const IS_DCMSG = SYSTEM.DCMSG
 
 const APP_TYPES = {
   FINS: 1000, // UAT环境标准版演示app
@@ -58,6 +60,7 @@ const APP_TYPES = {
   MERCURY: 1002,
   TA: 1003,
   GC: 1004,
+  DCMSG: 1005,
 } as const
 
 const APP_TYPE_KEY_MAP: any = Object.keys(APP_TYPES).reduce((map, key) => {
@@ -71,6 +74,7 @@ const getAppType = (): number => {
   if (SYSTEM.TA) return APP_TYPES.TA
   if (SYSTEM.GC) return APP_TYPES.GC
   if (SYSTEM.FINS) return APP_TYPES.FINS
+  if (SYSTEM.DCMSG) return APP_TYPES.DCMSG
   return APP_TYPES.MERCURY
 }
 const getAppName = () => {
@@ -179,6 +183,7 @@ export {
   IS_MERCURY,
   IS_TA,
   IS_GC,
+  IS_DCMSG,
   appType,
   appName,
   ENV,
@@ -196,6 +201,7 @@ export default {
   IS_MERCURY,
   IS_TA,
   IS_GC,
+  IS_DCMSG,
   appType,
   appName,
   ENV,
