@@ -1,4 +1,3 @@
-import { ENV } from '../domain/index'
 // 获取APP设置userAgent中的值
 export const getUaValue = (key: string) => {
     function getUrlParam(name: any) {
@@ -68,8 +67,6 @@ export const platform = getUaValue('platform')
 export const isYingliPc = platform === 'yl-pc'
 
 export const APP_NAME = getAppName()
-
-export const BROKER: string = ENV === 'LOCAL' ? process.env.APP_NAME : APP_NAME
 
 export const lang = langMap.get(getUaValue('langType')) || 'zhCHS'
 
