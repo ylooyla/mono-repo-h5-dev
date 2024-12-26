@@ -42,7 +42,7 @@ const SYSTEM = {
   MTE: isMatchingSystem(['mtesecurities.', 'mte-'], 'mte'),
   MERCURY: isMatchingSystem(['mercury-'], 'mercury'),
   TA: isMatchingSystem(['ta-'], 'ta'),
-  GC: isMatchingSystem(['GCSECINT', 'gcsecint', 'gc-'], 'gc'),
+  GC: isMatchingSystem(['GCSECINT', 'gcsecint', 'gc-','capforce-'], 'gc'),
   DCMSG: isMatchingSystem(['dcmsg-'], 'dcmsg'),
 }
 
