@@ -15,4 +15,4 @@ pnpm install --registry=https://registry.npmmirror.com/ --no-frozen-lockfile
 # pnpm docs:build
 
 echo cp broker-h5 dist to /www/dev/webapp-mte-pages/
-cp -r packages/broker-h5/docs/.vitepress/broker-h5 /www/dev/webapp-mte-pages/
+# cp -r packages/broker-h5/docs/.vitepress/broker-h5 /www/dev/webapp-mte-pages/
