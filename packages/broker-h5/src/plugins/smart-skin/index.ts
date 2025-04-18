@@ -178,5 +178,6 @@ export const BROKER_THEME_TYPE_LIST_MAP: any = {
     mte: ['app__white_theme', 'app__black_theme'],
     mercury: ['app__white_theme', 'app__black_theme', 'app__blue_theme'],
     ta: ['app__white_theme', 'app__black_theme', 'app__blue_theme'],
+    aei: ['app__white_theme', 'app__black_theme', 'app__blue_theme'],
     dcmsg: ['app__white_theme', 'app__black_theme', 'app__blue_theme'],
 }

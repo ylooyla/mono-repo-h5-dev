@@ -21,6 +21,7 @@ export const APP_NAME_TYPE: any = {
     1003: 'ta',
     1004: 'gc',
     1005: 'dcmsg',
+    1010: 'aei',
 }
 const langMap = new Map([
     ['1', 'zhCHS'],
