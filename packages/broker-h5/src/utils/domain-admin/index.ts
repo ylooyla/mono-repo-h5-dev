@@ -45,6 +45,7 @@ const SYSTEM = {
   GC: isMatchingSystem(['GCSECINT', 'gcsecint', 'gc-','capforce-'], 'gc'),
   DCMSG: isMatchingSystem(['dcmsg-'], 'dcmsg'),
   AEI: isMatchingSystem(['aei-'], 'aei'),
+  SWHY: isMatchingSystem(['swhy-'], 'swhy'),
 }
 
 const IS_FINS = SYSTEM.FINS
@@ -55,6 +56,7 @@ const IS_TA = SYSTEM.TA
 const IS_GC = SYSTEM.GC
 const IS_DCMSG = SYSTEM.DCMSG
 const IS_AEI = SYSTEM.AEI
+const IS_SWHY = SYSTEM.SWHY
 const APP_TYPES = {
   FINS: 1000, // UAT环境标准版演示app
   MTE: 1001,
@@ -62,6 +64,7 @@ const APP_TYPES = {
   TA: 1003,
   GC: 1004,
   DCMSG: 1005,
+  SWHY: 1009, // 申万宏源
   AEI:1010
 
 } as const
@@ -79,6 +82,7 @@ const getAppType = (): number => {
   if (SYSTEM.FINS) return APP_TYPES.FINS
   if (SYSTEM.DCMSG) return APP_TYPES.DCMSG
   if (SYSTEM.AEI) return APP_TYPES.AEI
+  if (SYSTEM.SWHY) return APP_TYPES.SWHY
   return APP_TYPES.MERCURY
 }
 const getAppName = () => {
@@ -208,6 +212,7 @@ export default {
   IS_GC,
   IS_DCMSG,
   IS_AEI,
+  IS_SWHY,
   appType,
   appName,
   ENV,
