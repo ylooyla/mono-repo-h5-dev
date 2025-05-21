@@ -193,6 +193,7 @@ export {
   IS_GC,
   IS_DCMSG,
   IS_AEI,
+  IS_SWHY,
   appType,
   appName,
   ENV,
