@@ -133,6 +133,7 @@ const MAP_API: Record<string, Record<string, string>> = {
     HZ: ORIGIN + '/proxy-hz-host',
     HZ_OPEN: ORIGIN + '/proxy-hz_open-host',
     OPEN: ORIGIN + '/proxy-open-host',
+    SWHY_JY: ORIGIN + '/proxy-swhy-host',
     MH: `${PROTOCOL}//${getMHost('UAT')}`,
     FINSMART_BUCKET: `web-static-finsmart-uat-1319870113.cos.accelerate.myqcloud.com`,
     FINSMART_BUCKET_PRIVATE: `web-finsmart-uat-1319870113.cos.accelerate.myqcloud.com`,
@@ -145,6 +146,7 @@ const MAP_API: Record<string, Record<string, string>> = {
   },
   UAT: {
     ADMIN: ORIGIN,
+    SWHY_JY: 'https://sw-jy-sit.usmartsg.com',
     HZ: `${PROTOCOL}//hz-uat.finsmart.sg`,
     HZ_OPEN: `${PROTOCOL}//open-hz-uat.finsmart.sg`, // 白标中台使用，无需鉴权，uat没申请feisima
     OPEN: `${PROTOCOL}//open-uat.finsmart.sg`,
@@ -160,6 +162,7 @@ const MAP_API: Record<string, Record<string, string>> = {
   },
   PROD: {
     ADMIN: ORIGIN,
+    SWHY_JY: 'https://sw-jy.usmartsg.com',
     HZ: `${PROTOCOL}//hz.feisima.com`,
     HZ_OPEN: `${PROTOCOL}//hz-open.feisima.com:8443`, // 白标admin侧hz的域名，只有生产申请了，暂时没用到
     OPEN: `${PROTOCOL}//open.finsmart.sg`, // finsmart中台接口使用的域名
