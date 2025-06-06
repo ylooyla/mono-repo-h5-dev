@@ -31,6 +31,8 @@ const getDomain = (appName: AppType, environment: Environment): string => {
         LOCAL: {
             JY: ORIGIN + '/proxy-jy-host',
             HZ: ORIGIN + '/proxy-hz-host',
+            SW_JY: ORIGIN + '/proxy-sw-jy-host', // 申万jy域名
+            ND_JY: ORIGIN + '/proxy-nd-jy-host', // NDjy域名
             BUCKET: `web-mte-uat-1319870113.cos.accelerate.myqcloud.com`,
             BUCKET_PRIVATE: `web-static-mte-uat-1319870113.cos.accelerate.myqcloud.com`,
             M: `http://${BROKER_NAME}-m-uat.feisima.com`,
@@ -39,6 +41,8 @@ const getDomain = (appName: AppType, environment: Environment): string => {
         DEV: {
             JY: `${protocol}//${BROKER_NAME}-jy-uat.feisima.com`,
             HZ: `${protocol}//hz-uat.finsmart.sg`,
+            SW_JY: `${protocol}//sw-jy-sit.usmartsg.com`, // 申万jy域名 只有sit
+            ND_JY: `${protocol}//nd-jy-sit.usmartsg.com`, // NDjy域名 只有sit
             BUCKET: `web-${BROKER_NAME}-uat-1319870113.cos.accelerate.myqcloud.com`,
             BUCKET_PRIVATE: `web-static-${BROKER_NAME}-uat-1319870113.cos.accelerate.myqcloud.com`,
             M: `${protocol}//${BROKER_NAME}-m-uat.feisima.com`,
@@ -47,6 +51,8 @@ const getDomain = (appName: AppType, environment: Environment): string => {
         SIT: {
             JY: `${protocol}//${BROKER_NAME}-jy-uat.feisima.com`,
             HZ: `${protocol}//hz-uat.finsmart.sg`,
+            SW_JY: `${protocol}//sw-jy-sit.usmartsg.com`, // 申万jy域名
+            ND_JY: `${protocol}//nd-jy-sit.usmartsg.com`, // NDjy域名
             BUCKET: `web-${BROKER_NAME}-uat-1319870113.cos.accelerate.myqcloud.com`,
             BUCKET_PRIVATE: `web-static-${BROKER_NAME}-uat-1319870113.cos.accelerate.myqcloud.com`,
             M: `${protocol}//${BROKER_NAME}-m-uat.feisima.com`,
@@ -55,6 +61,8 @@ const getDomain = (appName: AppType, environment: Environment): string => {
         UAT: {
             JY: `${protocol}//${BROKER_NAME}-jy-uat.feisima.com`,
             HZ: `${protocol}//hz-uat.finsmart.sg`,
+            SW_JY: `${protocol}//sw-jy-sit.usmartsg.com`, // 申万jy域名 只有sit
+            ND_JY: `${protocol}//nd-jy-sit.usmartsg.com`, // NDjy域名 只有sit
             BUCKET: `web-mte-uat-1319870113.cos.accelerate.myqcloud.com`,
             BUCKET_PRIVATE: `web-static-mte-uat-1319870113.cos.accelerate.myqcloud.com`,
             M: `${protocol}//${BROKER_NAME}-m-uat.feisima.com`,
@@ -65,6 +73,8 @@ const getDomain = (appName: AppType, environment: Environment): string => {
                 return `${protocol}//${BROKER_NAME}-jy.feisima.com`
             })(),
             HZ: `${protocol}//hz.feisima.com`,
+            SW_JY: `${protocol}//sw-jy.usmartsg.com`, // 申万jy域名，待确认
+            ND_JY: `${protocol}//nd-jy.usmartsg.com`, // NDjy域名，待确认
             BUCKET: `web-${BROKER_NAME}-prd-1319870113.cos.accelerate.myqcloud.com`,
             BUCKET_PRIVATE: `web-static-${BROKER_NAME}-prd-1319870113.cos.accelerate.myqcloud.com`,
             M: (() => {
