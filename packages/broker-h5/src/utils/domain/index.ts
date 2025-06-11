@@ -61,8 +61,8 @@ const getDomain = (appName: AppType, environment: Environment): string => {
         UAT: {
             JY: `${protocol}//${BROKER_NAME}-jy-uat.feisima.com`,
             HZ: `${protocol}//hz-uat.finsmart.sg`,
-            SW_JY: `${protocol}//sw-jy-sit.usmartsg.com`, // 申万jy域名 只有sit
-            ND_JY: `${protocol}//nd-jy-sit.usmartsg.com`, // NDjy域名 只有sit
+            SW_JY: `${protocol}//sw-jy-uat.usmartsg.com`, // 申万jy域名
+            ND_JY: `${protocol}//nd-jy-uat.usmartsg.com`, // NDjy域名
             BUCKET: `web-mte-uat-1319870113.cos.accelerate.myqcloud.com`,
             BUCKET_PRIVATE: `web-static-mte-uat-1319870113.cos.accelerate.myqcloud.com`,
             M: `${protocol}//${BROKER_NAME}-m-uat.feisima.com`,

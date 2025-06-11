@@ -99,10 +99,11 @@ const appName = getAppName()
 
 const getMHost = (env: EnvironmentType): string | null => {
   if (IS_FINSMART) {
-    return env === 'UAT' ? 'm-uat.finsmart.sg' : 'm.finsmart.sg'
+    return env === 'UAT' || env === 'SIT' ? 'm-uat.finsmart.sg' : 'm.finsmart.sg'
   }
   const SUFFIX_MAP: Partial<Record<EnvironmentType, string>> = {
     LOCAL: 'm-uat.feisima.com',
+    SIT: 'm-sit.feisima.com',
     UAT: 'm-uat.feisima.com',
     PROD: 'm.feisima.com',
   }
@@ -113,7 +114,7 @@ const getMHost = (env: EnvironmentType): string | null => {
 
 const getBucketEnv = (): string => {
   const BUCKETENVMap: any = {
-    uat: Environment.IS_UAT || Environment.IS_LOCAL,
+    uat: Environment.IS_UAT || Environment.IS_SIT || Environment.IS_LOCAL, // 暂时只用uat的桶
     prd: Environment.IS_PROD,
   }
 
@@ -144,9 +145,25 @@ const MAP_API: Record<string, Record<string, string>> = {
       IS_FINSMART ? 'finsmart' : 'mte'
     }-uat-1319870113.cos.accelerate.myqcloud.com`,
   },
+  SIT: {
+    ADMIN: ORIGIN,
+    SWHY_JY: `${PROTOCOL}//sw-jy-sit.usmartsg.com`,
+    HZ: `${PROTOCOL}//hz-uat.finsmart.sg`,
+    HZ_OPEN: `${PROTOCOL}//open-hz-uat.finsmart.sg`, // 白标中台使用，无需鉴权，uat没申请feisima
+    OPEN: `${PROTOCOL}//open-uat.finsmart.sg`,
+    MH: `${PROTOCOL}//${getMHost('SIT')}`,
+    FINSMART_BUCKET: `web-static-finsmart-uat-1319870113.cos.accelerate.myqcloud.com`,
+    FINSMART_BUCKET_PRIVATE: `web-finsmart-uat-1319870113.cos.accelerate.myqcloud.com`,
+    BUCKET: `web-static-${
+      IS_FINSMART ? 'finsmart' : 'mte' // uat环境白标默认只有mte桶
+    }-uat-1319870113.cos.accelerate.myqcloud.com`,
+    BUCKET_PRIVATE: `web-${
+      IS_FINSMART ? 'finsmart' : 'mte'
+    }-uat-1319870113.cos.accelerate.myqcloud.com`,
+  },
   UAT: {
     ADMIN: ORIGIN,
-    SWHY_JY: 'https://sw-jy-sit.usmartsg.com',
+    SWHY_JY: `${PROTOCOL}//sw-jy-uat.usmartsg.com`,
     HZ: `${PROTOCOL}//hz-uat.finsmart.sg`,
     HZ_OPEN: `${PROTOCOL}//open-hz-uat.finsmart.sg`, // 白标中台使用，无需鉴权，uat没申请feisima
     OPEN: `${PROTOCOL}//open-uat.finsmart.sg`,
