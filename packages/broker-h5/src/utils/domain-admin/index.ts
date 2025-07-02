@@ -52,7 +52,7 @@ const SYSTEM = {
   GC: isMatchingSystem(['GCSECINT', 'gcsecint', 'gc-','capforce-'], 'gc'),
   DCMSG: isMatchingSystem(['dcmsg-'], 'dcmsg'),
   AEI: isMatchingSystem(['aei-'], 'aei'),
-  SWHY: isMatchingSystem(['swhy-'], 'swhy'),
+  SWHY: isMatchingSystem(['swhy-'], 'swhy') || isMatchingSystem(['maribank-'], 'maribank'), // 临时处理MARIBANK的也判断为申万的，用于走申万的接口服务
   MARIBANK: isMatchingSystem(['maribank-'], 'maribank'),
 }
 
