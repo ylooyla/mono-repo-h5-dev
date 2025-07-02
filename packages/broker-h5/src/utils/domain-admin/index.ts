@@ -65,6 +65,7 @@ const IS_GC = SYSTEM.GC
 const IS_DCMSG = SYSTEM.DCMSG
 const IS_AEI = SYSTEM.AEI
 const IS_SWHY = SYSTEM.SWHY
+const IS_MARIBANK = SYSTEM.MARIBANK
 const APP_TYPES = {
   FINS: 1000, // UAT环境标准版演示app
   MTE: 1001,
@@ -227,6 +228,7 @@ export {
   IS_DCMSG,
   IS_AEI,
   IS_SWHY,
+  IS_MARIBANK,
   appType,
   appName,
   ENV,
@@ -247,6 +249,7 @@ export default {
   IS_DCMSG,
   IS_AEI,
   IS_SWHY,
+  IS_MARIBANK,
   appType,
   appName,
   ENV,
