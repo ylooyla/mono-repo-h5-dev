@@ -29,10 +29,17 @@ const Environment = {
 
 const ENV = envName
 
+declare global {
+  interface Window {
+    __BROKER_APP_NAME__?: string;
+  }
+}
+
 const isMatchingSystem = (keywords: any, appName: any) => {
   return (
     keywords.some((keyword: string) => HOSTNAME.includes(keyword)) ||
-    process.env.VUE_APP_NAME === appName
+    window.__BROKER_APP_NAME__ === appName ||
+    (typeof process !== 'undefined' && process.env?.VUE_APP_NAME === appName) // 这个方法不生效，优先使用window.__BROKER_APP_NAME__
   )
 }
 
@@ -46,6 +53,7 @@ const SYSTEM = {
   DCMSG: isMatchingSystem(['dcmsg-'], 'dcmsg'),
   AEI: isMatchingSystem(['aei-'], 'aei'),
   SWHY: isMatchingSystem(['swhy-'], 'swhy'),
+  MARIBANK: isMatchingSystem(['maribank-'], 'maribank'),
 }
 
 const IS_FINS = SYSTEM.FINS
@@ -65,8 +73,8 @@ const APP_TYPES = {
   GC: 1004,
   DCMSG: 1005,
   SWHY: 1009, // 申万宏源
-  AEI:1010
-
+  AEI: 1010,
+  MARIBANK: 1011, // 暂定，演示用
 } as const
 
 const APP_TYPE_KEY_MAP: any = Object.keys(APP_TYPES).reduce((map, key) => {
@@ -83,6 +91,7 @@ const getAppType = (): number => {
   if (SYSTEM.DCMSG) return APP_TYPES.DCMSG
   if (SYSTEM.AEI) return APP_TYPES.AEI
   if (SYSTEM.SWHY) return APP_TYPES.SWHY
+  if (SYSTEM.MARIBANK) return APP_TYPES.MARIBANK
   return APP_TYPES.MERCURY
 }
 const getAppName = () => {
@@ -244,3 +253,4 @@ export default {
   BUCKET_ENV,
   SYSTEM,
 }
+
