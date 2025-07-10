@@ -192,7 +192,7 @@ const MAP_API: Record<string, Record<string, string>> = {
   },
   PROD: {
     ADMIN: ORIGIN,
-    SWHY_JY: `${PROTOCOL}//sw-jy.usmartsg.com`,
+    SWHY_JY: `${PROTOCOL}//sw-broker.feisima.com`,
     ND_JY: `${PROTOCOL}//nd-jy.usmartsg.com`,
     HZ: `${PROTOCOL}//hz.feisima.com`,
     HZ_OPEN: `${PROTOCOL}//hz-open.feisima.com:8443`, // 白标admin侧hz的域名，只有生产申请了，暂时没用到

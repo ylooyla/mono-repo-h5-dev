@@ -73,8 +73,8 @@ const getDomain = (appName: AppType, environment: Environment): string => {
                 return `${protocol}//${BROKER_NAME}-jy.feisima.com`
             })(),
             HZ: `${protocol}//hz.feisima.com`,
-            SW_JY: `${protocol}//sw-jy.usmartsg.com`, // 申万jy域名，待确认
-            ND_JY: `${protocol}//nd-jy.usmartsg.com`, // NDjy域名，待确认
+            SW_JY: `${protocol}//sw-broker.feisima.com`, // 申万jy域名
+            ND_JY: `${protocol}//nd-jy.usmartsg.com`, // NDjy域名
             BUCKET: `web-static-${BROKER_NAME}-prd-1319870113.cos.accelerate.myqcloud.com`,
             BUCKET_PRIVATE: `web-${BROKER_NAME}-prd-1319870113.cos.accelerate.myqcloud.com`,
             M: (() => {
